@@ -368,91 +368,297 @@
     }
 
     /* =========================================================
-       STAGE 2: THE FOUR WORLDS NAVIGATION CHAPTER
+       STAGE 2: NAVIGATION & CONTACT CHAPTER (COMBINED INTERFACE)
        ========================================================= */
     .sections-stage {
       position: relative;
       width: 100%;
+      height: 100vh;
       min-height: 100vh;
       min-height: 100svh;
       background: var(--tab-background);
       color: var(--tab-text);
       z-index: 30;
-      padding:
-        clamp(60px, 10vh, 120px)
-        clamp(28px, 5vw, 84px)
-        clamp(60px, 10vh, 120px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(32px, 5vh, 60px) clamp(28px, 5.5vw, 96px) clamp(22px, 3.5vh, 36px);
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .sections-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1440px;
+      margin: auto 0;
+      box-sizing: border-box;
+    }
+
+    /* Left Column: Navigation */
+    .section-nav-column {
+      flex: 1 1 45%;
+      max-width: 540px;
+      width: 100%;
     }
 
     .section-list {
+      display: flex;
+      flex-direction: column;
       width: 100%;
-      max-width: 1500px;
-      margin: 0 auto;
     }
 
     .section-item {
       position: relative;
-      display: grid;
-      grid-template-columns: minmax(55px, 7%) minmax(0, 1fr) auto;
-      align-items: baseline;
-      min-height: clamp(130px, 18vh, 200px);
-      padding: clamp(24px, 3.5vw, 42px) 0;
-      border-top: 1px solid rgba(245, 239, 198, 0.18);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: clamp(14px, 2.1vh, 22px) 0 clamp(16px, 2.3vh, 26px) 0;
+      border-bottom: 1px solid rgba(245, 239, 198, 0.16);
       cursor: pointer;
-      transition: padding 300ms ease, border-color 300ms ease, background-color 300ms ease;
+      transition: padding 240ms ease, border-color 240ms ease, background-color 240ms ease;
       outline: none;
-    }
-
-    .section-item:last-child {
-      border-bottom: 1px solid rgba(245, 239, 198, 0.18);
+      text-decoration: none;
+      gap: 16px;
+      border-radius: 4px;
     }
 
     .section-item:hover,
     .section-item.is-hovered {
-      padding-left: 14px;
-      padding-right: 14px;
-      border-color: rgba(165, 188, 214, 0.45);
-      background: rgba(35, 24, 21, 0.32);
+      padding-left: 12px;
+      padding-right: 8px;
+      border-bottom-color: rgba(245, 239, 198, 0.36);
+      background: rgba(35, 24, 21, 0.22);
+    }
+
+    .section-meta-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .section-number {
-      color: var(--tab-number);
-      font-size: clamp(12px, 1vw, 16px);
+      color: var(--tab-text);
+      opacity: 0.72;
+      font-family: var(--satoshi);
+      font-size: clamp(12px, 1.05vw, 14px);
       font-weight: 500;
       letter-spacing: 0.08em;
-    }
-
-    .section-title-wrap {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
+      line-height: 1;
     }
 
     .section-title {
       margin: 0;
       color: var(--tab-text);
-      font-size: clamp(38px, 4.8vw, 76px);
-      line-height: 0.98;
+      font-family: var(--satoshi);
+      font-size: clamp(26px, 2.7vw, 36px);
+      line-height: 1.08;
       font-weight: 700;
-      letter-spacing: -0.045em;
-      transition: transform 300ms ease;
+      letter-spacing: -0.03em;
+      transition: transform 240ms ease, color 240ms ease;
     }
 
     .section-item:hover .section-title,
     .section-item.is-hovered .section-title {
-      transform: translateX(8px);
+      transform: translateX(6px);
+      color: #FFFFFF;
     }
 
     .section-arrow {
-      color: var(--tab-number);
-      font-size: clamp(24px, 2.8vw, 38px);
+      color: var(--tab-text);
+      font-size: clamp(22px, 2.2vw, 30px);
       font-weight: 300;
-      transition: transform 300ms ease;
+      line-height: 1;
+      padding-bottom: 4px;
+      transition: transform 240ms ease, color 240ms ease;
+      flex-shrink: 0;
     }
 
     .section-item:hover .section-arrow,
     .section-item.is-hovered .section-arrow {
       transform: translateX(8px);
+      color: #FFFFFF;
+    }
+
+    /* Vertical Divider between Nav and Contact */
+    .sections-vertical-divider {
+      width: 1px;
+      background: rgba(245, 239, 198, 0.16);
+      align-self: stretch;
+      min-height: 380px;
+      margin: 0 clamp(24px, 4vw, 56px);
+      flex-shrink: 0;
+    }
+
+    /* Right Column: Contact Card */
+    .contact-card-column {
+      flex: 1 1 50%;
+      max-width: 620px;
+      width: 100%;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .contact-card {
+      position: relative;
+      width: 100%;
+      background: var(--transparent-yellow);
+      color: var(--potting-soil);
+      border-radius: 14px;
+      padding: clamp(28px, 3.6vh, 40px) clamp(28px, 3.8vw, 44px) clamp(22px, 2.8vh, 32px);
+      box-shadow:
+        0 20px 48px rgba(0, 0, 0, 0.32),
+        0 6px 16px rgba(0, 0, 0, 0.16);
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+    }
+
+    .contact-card-header {
+      display: block;
+    }
+
+    .contact-eyebrow {
+      font-family: var(--satoshi);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--potting-soil);
+      display: inline-block;
+    }
+
+    .contact-rule {
+      border: none;
+      height: 1px;
+      background: rgba(74, 46, 39, 0.22);
+      margin: 12px 0 20px 0;
+      width: 100%;
+    }
+
+    .contact-card-body {
+      margin-bottom: 4px;
+    }
+
+    .contact-heading {
+      margin: 0 0 12px 0;
+      font-family: var(--satoshi);
+      font-size: clamp(30px, 3.2vw, 42px);
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--java-brown);
+    }
+
+    .contact-statement {
+      margin: 0;
+      font-family: var(--satoshi);
+      font-size: clamp(14px, 1.15vw, 16.5px);
+      line-height: 1.48;
+      font-weight: 500;
+      color: rgba(74, 46, 39, 0.88);
+    }
+
+    .contact-channels {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) 1px minmax(0, 1fr);
+      align-items: center;
+      gap: 0;
+      padding: 2px 0;
+    }
+
+    .contact-channel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .contact-channel:first-child {
+      padding-right: clamp(12px, 1.8vw, 22px);
+    }
+
+    .contact-channel:last-child {
+      padding-left: clamp(12px, 1.8vw, 22px);
+    }
+
+    .contact-channel-divider {
+      width: 1px;
+      height: 100%;
+      min-height: 44px;
+      background: rgba(74, 46, 39, 0.24);
+    }
+
+    .contact-channel-label {
+      font-family: var(--satoshi);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(74, 46, 39, 0.72);
+    }
+
+    .contact-channel-link {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      color: var(--java-brown);
+      text-decoration: none;
+      font-family: var(--satoshi);
+      font-size: clamp(14px, 1.15vw, 16.5px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: color 200ms ease;
+      word-break: break-word;
+    }
+
+    .contact-channel-link:hover {
+      color: var(--sceptre-red);
+    }
+
+    .contact-channel-link .contact-arrow {
+      font-size: 15px;
+      font-weight: 600;
+      transition: transform 200ms ease;
+      display: inline-block;
+    }
+
+    .contact-channel-link:hover .contact-arrow {
+      transform: translate(2px, -2px);
+    }
+
+    .contact-card-bottom-accent {
+      height: 1px;
+      background: rgba(74, 46, 39, 0.22);
+      margin-top: clamp(18px, 2.4vh, 24px);
+      width: 100%;
+    }
+
+    /* Chapter Footer */
+    .sections-footer {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding-top: clamp(16px, 2.4vh, 26px);
+      border-top: 1px solid rgba(245, 239, 198, 0.16);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-sizing: border-box;
+    }
+
+    .footer-copyright,
+    .footer-location {
+      font-family: var(--satoshi);
+      font-size: clamp(11.5px, 0.9vw, 13px);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tab-text);
+      opacity: 0.82;
     }
 
     /* Universal Focus & Accessibility */
@@ -465,7 +671,7 @@
 
     :focus-visible {
       outline: 2px solid var(--tab-number) !important;
-      outline-offset: 6px;
+      outline-offset: 4px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -509,280 +715,64 @@
         bottom: 20px;
       }
       .sections-stage {
-        padding: 48px 24px 80px;
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 48px 24px 36px;
+        gap: 36px;
+        overflow-y: visible;
       }
-      .section-item {
-        grid-template-columns: 42px minmax(0, 1fr) 32px;
-        min-height: 120px;
+      .sections-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 36px;
+        margin: 0;
+      }
+      .section-nav-column,
+      .contact-card-column {
+        max-width: 100%;
+        flex: 1 1 100%;
+      }
+      .sections-vertical-divider {
+        display: none;
       }
       .section-title {
-        font-size: clamp(30px, 8.5vw, 48px);
+        font-size: clamp(24px, 6.5vw, 32px);
       }
       .section-number {
-        font-size: 11px;
+        font-size: 12px;
+      }
+      .contact-card {
+        max-width: 100%;
+        padding: 28px 24px 22px;
+      }
+      .contact-heading {
+        font-size: clamp(26px, 6.5vw, 34px);
+      }
+      .contact-channels {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .contact-channel:first-child,
+      .contact-channel:last-child {
+        padding: 0;
+      }
+      .contact-channel-divider {
+        display: none;
+      }
+      .sections-footer {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 20px;
       }
     }
 
-    /* =========================================================
-       CHAPTER 3: ANIMATED CONTACT FOOTER
-       ========================================================= */
-    .home-contact-footer {
-      --contact-y: 0px;
-      --contact-opacity: 1;
-      --badge-opacity: 0.7;
-      --badge-y: 0px;
-      --headline-opacity: 1;
-      --headline-y: 0px;
-      --sub-opacity: 0.9;
-      --sub-y: 0px;
-      --link1-opacity: 1;
-      --link1-y: 0px;
-      --link2-opacity: 1;
-      --link2-y: 0px;
-      position: relative;
-      width: 100%;
-      background-color: var(--transparent-yellow);
-      color: var(--java-brown);
-      z-index: 30;
-      padding:
-        clamp(64px, 10vh, 120px)
-        clamp(28px, 5vw, 84px)
-        clamp(48px, 8vh, 80px);
-      box-sizing: border-box;
-      border-top: 1px solid rgba(74, 46, 39, 0.14);
-      display: flex;
-      flex-direction: column;
-      isolation: isolate;
-      overflow: hidden;
-      transform: translateY(var(--contact-y, 0px));
-      opacity: var(--contact-opacity, 1);
-      will-change: transform;
-      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .home-contact-inner {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .home-contact-badge {
-      font-family: var(--satoshi);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--potting-soil);
-      opacity: var(--badge-opacity, 0.7);
-      transform: translateY(var(--badge-y, 0px));
-      display: inline-block;
-      margin-bottom: 16px;
-      will-change: opacity, transform;
-      transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .home-contact-headline {
-      font-family: var(--satoshi);
-      font-size: clamp(38px, 6.2vw, 78px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.04;
-      color: var(--java-brown);
-      text-transform: uppercase;
-      margin: 0 0 16px 0;
-      max-width: 900px;
-      opacity: var(--headline-opacity, 1);
-      transform: translateY(var(--headline-y, 0px));
-      will-change: opacity, transform;
-      transition: opacity 240ms cubic-bezier(0.16, 1, 0.3, 1), transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .home-contact-sub {
-      font-family: var(--satoshi);
-      font-size: clamp(15px, 1.2vw, 18px);
-      font-weight: 400;
-      line-height: 1.5;
-      color: var(--potting-soil);
-      max-width: 620px;
-      margin: 0 0 clamp(36px, 5vh, 56px) 0;
-      opacity: var(--sub-opacity, 0.9);
-      transform: translateY(var(--sub-y, 0px));
-      will-change: opacity, transform;
-      transition: opacity 260ms cubic-bezier(0.16, 1, 0.3, 1), transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .home-contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: clamp(32px, 5vw, 64px);
-      align-items: flex-start;
-      margin-bottom: clamp(48px, 8vh, 80px);
-    }
-
-    .home-contact-link-item {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .home-contact-link-item:nth-child(1) {
-      opacity: var(--link1-opacity, 1);
-      transform: translateY(var(--link1-y, 0px));
-      will-change: opacity, transform;
-      transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1), transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .home-contact-link-item:nth-child(2) {
-      opacity: var(--link2-opacity, 1);
-      transform: translateY(var(--link2-y, 0px));
-      will-change: opacity, transform;
-      transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1), transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .home-contact-label {
-      font-family: var(--satoshi);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--potting-soil);
-      opacity: 0.65;
-    }
-
-    .home-contact-link {
-      font-family: var(--satoshi);
-      font-size: clamp(18px, 2.1vw, 26px);
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--java-brown);
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      outline: none;
-      transition: color 240ms ease;
-    }
-
-    .home-contact-link-text {
-      position: relative;
-      display: inline-block;
-      padding-bottom: 2px;
-      transition: color 240ms ease;
-    }
-
-    .home-contact-link-text::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      height: 1.5px;
-      background-color: var(--sceptre-red);
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .home-contact-arrow {
-      display: inline-block;
-      font-family: var(--satoshi);
-      font-size: 1.1em;
-      line-height: 1;
-      margin-left: 6px;
-      vertical-align: middle;
-      transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), color 240ms ease;
-    }
-
-    /* Hover & Active States with restrained Sceptre Red accent */
-    .home-contact-link:hover,
-    .home-contact-link.is-hovered {
-      color: var(--sceptre-red);
-    }
-
-    .home-contact-link:hover .home-contact-link-text,
-    .home-contact-link.is-hovered .home-contact-link-text {
-      color: var(--sceptre-red);
-    }
-
-    .home-contact-link:hover .home-contact-link-text::after,
-    .home-contact-link.is-hovered .home-contact-link-text::after {
-      transform: scaleX(1);
-    }
-
-    .home-contact-link:hover .home-contact-arrow,
-    .home-contact-link.is-hovered .home-contact-arrow {
-      transform: translate(4px, -4px);
-      color: var(--sceptre-red);
-    }
-
-    /* Keyboard focus state */
-    .home-contact-link:focus-visible {
-      outline: 2px solid var(--sceptre-red);
-      outline-offset: 4px;
-      border-radius: 2px;
-      color: var(--sceptre-red);
-    }
-
-    .home-contact-link:focus-visible .home-contact-link-text::after {
-      transform: scaleX(1);
-    }
-
-    .home-contact-link:focus-visible .home-contact-arrow {
-      transform: translate(4px, -4px);
-      color: var(--sceptre-red);
-    }
-
-    /* Bottom quiet metadata line */
-    .home-contact-meta {
-      border-top: 1px solid rgba(74, 46, 39, 0.14);
-      padding-top: 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-family: var(--satoshi);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--potting-soil);
-      opacity: 0.7;
-    }
-
-    @media (max-width: 768px) {
-      .home-contact-footer {
-        padding: 48px 24px 60px;
-      }
-      .home-contact-headline {
-        font-size: clamp(32px, 8.5vw, 44px);
-      }
-      .home-contact-links {
-        flex-direction: column;
-        gap: 28px;
-        margin-bottom: 40px;
-      }
-      .home-contact-meta {
+    @media (max-width: 480px) {
+      .sections-footer {
         flex-direction: column;
         align-items: flex-start;
         gap: 8px;
-      }
-    }
-
-    /* Prefers-reduced-motion: keep fully visible and interactive without motion */
-    @media (prefers-reduced-motion: reduce) {
-      .home-contact-footer,
-      .home-contact-badge,
-      .home-contact-headline,
-      .home-contact-sub,
-      .home-contact-link-item,
-      .home-contact-arrow,
-      .home-contact-link-text::after {
-        animation: none !important;
-        transition: none !important;
-        transform: none !important;
-        opacity: 1 !important;
       }
     }
 
@@ -1249,83 +1239,104 @@
   </main>
 
   <!-- =========================================================
-       CHAPTER 2: THE FOUR WORLDS NAVIGATION
+       CHAPTER 2: NAVIGATION & CONTACT INTERFACE (TWO-COLUMN)
        ========================================================= -->
-  <section class="sections-stage" id="sections-stage">
-    <nav class="section-list" aria-label="Main portfolio sections">
+  <section class="sections-stage" id="sections-stage" aria-label="Portfolio Navigation and Contact">
+    <div class="sections-container">
 
-      <!-- [01] ABOUT ME -->
-      <a href="/about/" class="section-item" tabindex="0">
-        <span class="section-number">[01]</span>
-        <div class="section-title-wrap">
-          <h2 class="section-title">ABOUT ME</h2>
-        </div>
-        <span class="section-arrow" aria-hidden="true">→</span>
-      </a>
+      <!-- Left Column: Main Navigation (The Four Worlds) -->
+      <nav class="section-nav-column" aria-label="Main portfolio sections">
+        <div class="section-list">
 
-      <!-- [02] WORK EXPERIENCE -->
-      <a href="/experience/" class="section-item" tabindex="0">
-        <span class="section-number">[02]</span>
-        <div class="section-title-wrap">
-          <h2 class="section-title">WORK EXPERIENCE</h2>
-        </div>
-        <span class="section-arrow" aria-hidden="true">→</span>
-      </a>
-
-      <!-- [03] PROJECTS -->
-      <a href="/projects/" class="section-item" tabindex="0">
-        <span class="section-number">[03]</span>
-        <div class="section-title-wrap">
-          <h2 class="section-title">PROJECTS</h2>
-        </div>
-        <span class="section-arrow" aria-hidden="true">→</span>
-      </a>
-
-      <!-- [04] THE OBSERVATORY -->
-      <a href="/observatory/" class="section-item" tabindex="0">
-        <span class="section-number">[04]</span>
-        <div class="section-title-wrap">
-          <h2 class="section-title">THE OBSERVATORY</h2>
-        </div>
-        <span class="section-arrow" aria-hidden="true">→</span>
-      </a>
-
-    </nav>
-  </section>
-
-  <!-- =========================================================
-       CHAPTER 3: ANIMATED CONTACT FOOTER
-       ========================================================= -->
-  <footer class="home-contact-footer" id="contact" aria-label="Contact and Social Links">
-    <div class="home-contact-inner">
-      <span class="home-contact-badge">GET IN TOUCH</span>
-      <h2 class="home-contact-headline">LET’S CONNECT.</h2>
-      <p class="home-contact-sub">Good conversations can start anywhere. Here’s where to find me.</p>
-
-      <div class="home-contact-links">
-        <div class="home-contact-link-item">
-          <span class="home-contact-label">EMAIL</span>
-          <a href="mailto:pranavi.kr.work@gmail.com" class="home-contact-link" aria-label="Send email to pranavi.kr.work@gmail.com">
-            <span class="home-contact-link-text">pranavi.kr.work@gmail.com</span>
-            <span class="home-contact-arrow" aria-hidden="true">↗</span>
+          <!-- [01] ABOUT ME -->
+          <a href="/about/" class="section-item" tabindex="0">
+            <div class="section-meta-wrap">
+              <span class="section-number">[01]</span>
+              <h2 class="section-title">ABOUT ME</h2>
+            </div>
+            <span class="section-arrow" aria-hidden="true">→</span>
           </a>
-        </div>
 
-        <div class="home-contact-link-item">
-          <span class="home-contact-label">LINKEDIN</span>
-          <a href="https://www.linkedin.com/in/pranavi-rudradev-48a184223/" target="_blank" rel="noopener noreferrer" class="home-contact-link" aria-label="Visit Pranavi Rudradev LinkedIn profile (opens in a new tab)">
-            <span class="home-contact-link-text">LinkedIn Profile</span>
-            <span class="home-contact-arrow" aria-hidden="true">↗</span>
+          <!-- [02] WORK EXPERIENCE -->
+          <a href="/experience/" class="section-item" tabindex="0">
+            <div class="section-meta-wrap">
+              <span class="section-number">[02]</span>
+              <h2 class="section-title">WORK EXPERIENCE</h2>
+            </div>
+            <span class="section-arrow" aria-hidden="true">→</span>
           </a>
-        </div>
-      </div>
 
-      <div class="home-contact-meta">
-        <span>© 2026 PRANAVI RUDRADEV</span>
-        <span>BANGALORE</span>
-      </div>
+          <!-- [03] PROJECTS -->
+          <a href="/projects/" class="section-item" tabindex="0">
+            <div class="section-meta-wrap">
+              <span class="section-number">[03]</span>
+              <h2 class="section-title">PROJECTS</h2>
+            </div>
+            <span class="section-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <!-- [04] THE OBSERVATORY -->
+          <a href="/observatory/" class="section-item" tabindex="0">
+            <div class="section-meta-wrap">
+              <span class="section-number">[04]</span>
+              <h2 class="section-title">THE OBSERVATORY</h2>
+            </div>
+            <span class="section-arrow" aria-hidden="true">→</span>
+          </a>
+
+        </div>
+      </nav>
+
+      <!-- Center Vertical Divider -->
+      <div class="sections-vertical-divider" aria-hidden="true"></div>
+
+      <!-- Right Column: Editorial Contact Card -->
+      <aside class="contact-card-column" aria-label="Contact Information">
+        <div class="contact-card">
+
+          <div class="contact-card-header">
+            <span class="contact-eyebrow">GET IN TOUCH</span>
+          </div>
+          <hr class="contact-rule" />
+
+          <div class="contact-card-body">
+            <h3 class="contact-heading">LET'S CONNECT.</h3>
+            <p class="contact-statement">Good conversations can start anywhere. Here's where to find me.</p>
+          </div>
+          <hr class="contact-rule" />
+
+          <div class="contact-channels">
+            <div class="contact-channel">
+              <span class="contact-channel-label">EMAIL</span>
+              <a href="mailto:pranavi.kr.work@gmail.com" class="contact-channel-link">
+                <span class="contact-channel-text">pranavi.kr.work@gmail.com</span>
+                <span class="contact-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="contact-channel-divider" aria-hidden="true"></div>
+
+            <div class="contact-channel">
+              <span class="contact-channel-label">LINKEDIN</span>
+              <a href="https://www.linkedin.com/in/pranavi-rudradev-48a184223/" target="_blank" rel="noopener noreferrer" class="contact-channel-link">
+                <span class="contact-channel-text">LinkedIn Profile</span>
+                <span class="contact-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-card-bottom-accent" aria-hidden="true"></div>
+        </div>
+      </aside>
+
     </div>
-  </footer>
+
+    <!-- Chapter Footer -->
+    <footer class="sections-footer">
+      <span class="footer-copyright">© 2026 PRANAVI RUDRADEV</span>
+      <span class="footer-location">BANGALORE · GLOBAL</span>
+    </footer>
+  </section>
 
   <!-- =========================================================
        LAYER 100: TRUE OPTICAL FISHEYE LENS (76px)
@@ -1356,7 +1367,6 @@
     // Create live optical mirror of the home scene and sections stage for true fisheye distortion
     const homeEl = document.getElementById('home');
     const sectionsEl = document.getElementById('sections-stage');
-    const contactEl = document.getElementById('contact');
     let liveSectionItems = [];
     let mirrorSectionItems = [];
     if (mirrorStage) {
@@ -1382,15 +1392,9 @@
             if (mirrorSectionItems[idx]) mirrorSectionItems[idx].classList.remove('is-hovered');
           });
         });
-      }
-      if (contactEl) {
-        const cloneContact = contactEl.cloneNode(true);
-        cloneContact.id = 'contactLensMirror';
-        cloneContact.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-        mirrorStage.appendChild(cloneContact);
 
-        const liveContactLinks = Array.from(contactEl.querySelectorAll('.home-contact-link'));
-        const mirrorContactLinks = Array.from(cloneContact.querySelectorAll('.home-contact-link'));
+        const liveContactLinks = Array.from(sectionsEl.querySelectorAll('.contact-channel-link'));
+        const mirrorContactLinks = Array.from(cloneSections.querySelectorAll('.contact-channel-link'));
         liveContactLinks.forEach((link, idx) => {
           link.addEventListener('mouseenter', () => {
             if (mirrorContactLinks[idx]) mirrorContactLinks[idx].classList.add('is-hovered');
@@ -1400,135 +1404,6 @@
           });
         });
       }
-    }
-
-    /* =========================================================
-       CONTACT FOOTER: SCROLL-DRIVEN SNEAK PEEK & REVERSIBLE REVEAL
-       ========================================================= */
-    if (contactEl && sectionsEl) {
-      const tab4El = sectionsEl.querySelector('.section-item:last-child');
-      const mirrorContact = document.getElementById('contactLensMirror');
-      const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      let lastAppliedState = null;
-
-      const applyContactStyles = (state) => {
-        const stateKey = `${state.y}_${state.badgeOpacity}_${state.headlineOpacity}_${state.subOpacity}_${state.link1Opacity}_${state.link2Opacity}`;
-        if (lastAppliedState === stateKey) return;
-        lastAppliedState = stateKey;
-
-        const targets = mirrorContact ? [contactEl, mirrorContact] : [contactEl];
-        targets.forEach((el) => {
-          el.style.setProperty('--contact-y', `${state.y}px`);
-          el.style.setProperty('--badge-opacity', state.badgeOpacity);
-          el.style.setProperty('--badge-y', `${state.badgeY}px`);
-          el.style.setProperty('--headline-opacity', state.headlineOpacity);
-          el.style.setProperty('--headline-y', `${state.headlineY}px`);
-          el.style.setProperty('--sub-opacity', state.subOpacity);
-          el.style.setProperty('--sub-y', `${state.subY}px`);
-          el.style.setProperty('--link1-opacity', state.link1Opacity);
-          el.style.setProperty('--link1-y', `${state.link1Y}px`);
-          el.style.setProperty('--link2-opacity', state.link2Opacity);
-          el.style.setProperty('--link2-y', `${state.link2Y}px`);
-        });
-      };
-
-      const updateContactScroll = () => {
-        if (isReducedMotion) return;
-
-        const winH = window.innerHeight;
-        const sRect = sectionsEl.getBoundingClientRect();
-        const tab4Rect = tab4El ? tab4El.getBoundingClientRect() : sRect;
-
-        // Stage 1: Above sections stage (at Hero)
-        if (sRect.top >= winH) {
-          applyContactStyles({
-            y: 0,
-            badgeOpacity: 0,
-            badgeY: 8,
-            headlineOpacity: 0,
-            headlineY: 12,
-            subOpacity: 0,
-            subY: 16,
-            link1Opacity: 0,
-            link1Y: 18,
-            link2Opacity: 0,
-            link2Y: 18
-          });
-          return;
-        }
-
-        // Stage 2: Navigation tabs enter viewport
-        // tabEntryProgress goes from 0 to 1 as the tabs emerge
-        const tabEntryProgress = Math.max(0, Math.min(1, (winH - sRect.top) / (winH * 0.55)));
-
-        // Max sneak-peek shift ensuring Tab 4 is never covered (always keeping at least 20px clearance)
-        const maxClearanceShift = Math.max(0, sRect.bottom - (tab4Rect.bottom + 20));
-        const desiredSneakPeek = Math.min(72, Math.max(48, Math.round(winH * 0.08)));
-        const allowedSneakPeek = Math.min(desiredSneakPeek, maxClearanceShift);
-        const sneakPeekY = -allowedSneakPeek * tabEntryProgress;
-
-        // Stage 3: Progressive reveal as user scrolls down past tabs into contact
-        const revealRange = Math.max(220, winH * 0.42);
-        const revealProgress = Math.max(0, Math.min(1, (winH - sRect.bottom + 60) / revealRange));
-
-        // Smoothly settle the panel towards 0 in normal document flow
-        const translateY = Math.round(sneakPeekY * (1 - revealProgress));
-
-        // Staggered sequential reveals in exact requested order:
-        // 1. GET IN TOUCH (badge)
-        const pBadge = Math.max(0, Math.min(1, tabEntryProgress * 0.6 + revealProgress * 0.4));
-        const badgeOpacity = pBadge < 0.2 ? 0 : Math.min(1, (pBadge - 0.2) / 0.4 * 0.85 + revealProgress * 0.15);
-        const badgeY = Math.round((1 - pBadge) * 8);
-
-        // 2. LET’S CONNECT. (headline)
-        const pHeadline = Math.max(0, Math.min(1, revealProgress / 0.45));
-        const headlineOpacity = tabEntryProgress > 0.5 ? Math.min(1, 0.45 + 0.55 * pHeadline) : 0;
-        const headlineY = Math.round((1 - pHeadline) * 12);
-
-        // 3. Supporting sentence
-        const pSub = Math.max(0, Math.min(1, (revealProgress - 0.22) / 0.45));
-        const subOpacity = +(pSub * 0.9).toFixed(2);
-        const subY = Math.round((1 - pSub) * 16);
-
-        // 4. Email & LinkedIn links (subtle staggered fade and upward motion)
-        const pLink1 = Math.max(0, Math.min(1, (revealProgress - 0.48) / 0.38));
-        const link1Opacity = +pLink1.toFixed(2);
-        const link1Y = Math.round((1 - pLink1) * 18);
-
-        const pLink2 = Math.max(0, Math.min(1, (revealProgress - 0.62) / 0.35));
-        const link2Opacity = +pLink2.toFixed(2);
-        const link2Y = Math.round((1 - pLink2) * 18);
-
-        applyContactStyles({
-          y: translateY,
-          badgeOpacity: +badgeOpacity.toFixed(2),
-          badgeY,
-          headlineOpacity: +headlineOpacity.toFixed(2),
-          headlineY,
-          subOpacity,
-          subY,
-          link1Opacity,
-          link1Y,
-          link2Opacity,
-          link2Y
-        });
-      };
-
-      let ticking = false;
-      const onScroll = () => {
-        if (!ticking) {
-          requestAnimationFrame(() => {
-            updateContactScroll();
-            ticking = false;
-          });
-          ticking = true;
-        }
-      };
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
-      updateContactScroll();
     }
 
     const mirrorSlots = mirrorStage ? Array.from(mirrorStage.querySelectorAll('.home-image-slot')) : [];
