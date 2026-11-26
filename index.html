@@ -509,7 +509,7 @@
       background: var(--transparent-yellow);
       color: var(--potting-soil);
       border-radius: 14px;
-      padding: clamp(28px, 3.6vh, 40px) clamp(28px, 3.8vw, 44px) clamp(22px, 2.8vh, 32px);
+      padding: clamp(32px, 4vh, 44px) clamp(28px, 3.8vw, 44px) clamp(24px, 3vh, 34px);
       box-shadow:
         0 20px 48px rgba(0, 0, 0, 0.32),
         0 6px 16px rgba(0, 0, 0, 0.16);
@@ -518,34 +518,20 @@
       box-sizing: border-box;
     }
 
-    .contact-card-header {
-      display: block;
-    }
-
-    .contact-eyebrow {
-      font-family: var(--satoshi);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--potting-soil);
-      display: inline-block;
-    }
-
     .contact-rule {
       border: none;
       height: 1px;
       background: rgba(74, 46, 39, 0.22);
-      margin: 12px 0 20px 0;
+      margin: clamp(16px, 2.2vh, 22px) 0;
       width: 100%;
     }
 
     .contact-card-body {
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .contact-heading {
-      margin: 0 0 12px 0;
+      margin: 0 0 10px 0;
       font-family: var(--satoshi);
       font-size: clamp(30px, 3.2vw, 42px);
       line-height: 1.05;
@@ -645,13 +631,12 @@
       padding-top: clamp(16px, 2.4vh, 26px);
       border-top: 1px solid rgba(245, 239, 198, 0.16);
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
       box-sizing: border-box;
     }
 
-    .footer-copyright,
-    .footer-location {
+    .footer-copyright {
       font-family: var(--satoshi);
       font-size: clamp(11.5px, 0.9vw, 13px);
       font-weight: 500;
@@ -1294,14 +1279,9 @@
       <aside class="contact-card-column" aria-label="Contact Information">
         <div class="contact-card">
 
-          <div class="contact-card-header">
-            <span class="contact-eyebrow">GET IN TOUCH</span>
-          </div>
-          <hr class="contact-rule" />
-
           <div class="contact-card-body">
-            <h3 class="contact-heading">LET'S CONNECT.</h3>
-            <p class="contact-statement">Good conversations can start anywhere. Here's where to find me.</p>
+            <h3 class="contact-heading">LET'S CONNECT</h3>
+            <p class="contact-statement">Good conversations can start anywhere</p>
           </div>
           <hr class="contact-rule" />
 
@@ -1317,9 +1297,8 @@
             <div class="contact-channel-divider" aria-hidden="true"></div>
 
             <div class="contact-channel">
-              <span class="contact-channel-label">LINKEDIN</span>
               <a href="https://www.linkedin.com/in/pranavi-rudradev-48a184223/" target="_blank" rel="noopener noreferrer" class="contact-channel-link">
-                <span class="contact-channel-text">LinkedIn Profile</span>
+                <span class="contact-channel-text">LINKEDIN</span>
                 <span class="contact-arrow" aria-hidden="true">↗</span>
               </a>
             </div>
@@ -1334,7 +1313,6 @@
     <!-- Chapter Footer -->
     <footer class="sections-footer">
       <span class="footer-copyright">© 2026 PRANAVI RUDRADEV</span>
-      <span class="footer-location">BANGALORE · GLOBAL</span>
     </footer>
   </section>
 
