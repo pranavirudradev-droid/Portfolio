@@ -20,14 +20,20 @@
        DESIGN TOKENS & COLOURS
        ========================================================= */
     :root {
+      --hero-bg-chocolate: #281309;
+      --hero-cream: #F5E8B7;
+      --hero-cream-muted: rgba(245, 232, 183, 0.78);
+      --hero-border-cream: rgba(245, 232, 183, 0.35);
+      --hero-divider: rgba(245, 232, 183, 0.16);
+
       --potting-soil: #4A2E27;
       --transparent-yellow: #F5EFC6;
       --cerulean-blue: #A5BCD6;
       --sceptre-red: #4D0E12;
       --java-brown: #231815;
 
-      --hero-background: var(--transparent-yellow);
-      --hero-text: var(--potting-soil);
+      --hero-background: var(--hero-bg-chocolate);
+      --hero-text: var(--hero-cream);
 
       --tab-background: var(--potting-soil);
       --tab-text: var(--transparent-yellow);
@@ -53,13 +59,13 @@
 
     html {
       scroll-behavior: smooth;
-      background: var(--tab-background);
+      background: var(--hero-bg-chocolate);
     }
 
     body {
       font-family: var(--satoshi);
-      background: var(--tab-background);
-      color: var(--tab-text);
+      background: var(--hero-bg-chocolate);
+      color: var(--hero-cream);
       overflow-x: hidden;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
@@ -77,203 +83,435 @@
     }
 
     /* =========================================================
-       LAYER 0 & HOMEPAGE ROOT: THE FIRST CHAPTER
+       HERO: SCROLL-DRIVEN PINNED TRACK & CHAPTER
        ========================================================= */
-    .home-chapter {
+    .hero-scroll-track {
       position: relative;
+      width: 100%;
+      height: 220vh; /* 100vh viewport + 120vh scroll distance (~5 seconds natural scroll) */
+    }
+
+    .home-chapter-pinned {
+      position: sticky;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100vh;
       min-height: 100svh;
       overflow: hidden;
-      background: var(--hero-background);
-      color: var(--hero-text);
+      background: var(--hero-bg-chocolate, #281309);
+      color: var(--hero-cream, #F5E8B7);
+      box-sizing: border-box;
       isolation: isolate;
+      z-index: 10;
     }
 
     .home-background {
       position: absolute;
       inset: 0;
       z-index: 0;
-      background: var(--hero-background);
+      background: var(--hero-bg-chocolate, #281309);
       pointer-events: none;
+    }
+
+    /* Minimal Header: PRANAVI RUDRADEV + LET'S CONNECT (No Arrow) */
+    .home-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 25;
+      background: var(--hero-bg-chocolate, #281309);
+      padding: clamp(18px, 2.8vh, 30px) clamp(24px, 4vw, 56px) 0;
+      box-sizing: border-box;
+      pointer-events: auto;
+    }
+
+    .home-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      gap: 12px;
+      padding-bottom: clamp(12px, 1.8vh, 18px);
+    }
+
+    .home-name {
+      margin: 0;
+      font-family: var(--satoshi);
+      font-size: clamp(13px, 1.3vw, 20px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--hero-cream, #F5E8B7);
+    }
+
+    .home-connect-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 20px;
+      font-family: var(--satoshi);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--hero-cream, #F5E8B7);
+      background: transparent;
+      border: 1px solid var(--hero-border-cream, rgba(245, 232, 183, 0.4));
+      border-radius: 9999px;
+      text-decoration: none;
+      transition: background 240ms ease, border-color 240ms ease, color 240ms ease;
+    }
+
+    .home-connect-btn:hover {
+      background: rgba(245, 232, 183, 0.12);
+      border-color: rgba(245, 232, 183, 0.85);
+      color: #FFFFFF;
+    }
+
+    .home-header-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--hero-divider, rgba(245, 232, 183, 0.16));
+    }
+
+    /* Pinned Hero Stage Container */
+    .hero-stage-container {
+      position: absolute;
+      top: 74px;
+      left: 0;
+      width: 100%;
+      height: calc(100% - 74px);
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Central Protected Headline & Tagline */
+    .hero-central-anchor {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(90vw, 700px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: text;
+      pointer-events: auto;
+      z-index: 10;
+      will-change: opacity, transform;
+    }
+
+    .hero-headline {
+      margin: 0 0 12px 0;
+      font-family: var(--satoshi);
+      font-size: clamp(1.65rem, 2.75vw, 2.75rem);
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      color: var(--hero-cream, #F5E8B7);
+      text-align: center;
+    }
+
+    .hero-headline span {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .hero-tagline {
+      margin: 0;
+      font-family: 'Caveat', cursive, serif;
+      font-size: clamp(1.15rem, 1.45vw, 1.5rem);
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+      color: rgba(245, 232, 183, 0.92);
+      text-align: center;
     }
 
     /* =========================================================
-       LAYER 1: FLOATING PHOTOGRAPHIC IMAGE FIELD (14 SLOTS)
+       ORGANIC BLOB PHOTOGRAPHS: UNIQUE SILHOUETTES & FLUID MASKS
        ========================================================= */
-    .home-image-field {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      overflow: visible;
-    }
-
-    .home-image-slot {
+    .hero-photo-blob {
       position: absolute;
       overflow: hidden;
-      border: none !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
+      background: rgba(40, 19, 9, 0.4);
       pointer-events: auto;
-      will-change: transform;
-      background: transparent !important;
+      will-change: transform, opacity;
+      transform-origin: center center;
+      transition: filter 300ms ease;
     }
 
-    /* Abstract Photographic Surfaces (Temporary Generative Plates) */
-    .photo-surface {
-      width: 100%;
-      height: 100%;
-      display: block;
-      overflow: hidden;
-      border-radius: 0 !important;
-      border: none !important;
-      box-shadow: none !important;
-      transition: filter 350ms ease;
+    .hero-photo-blob:hover {
+      filter: brightness(1.05) contrast(1.04);
     }
 
-    .home-image-slot:hover .photo-surface {
-      filter: contrast(108%) brightness(105%);
-    }
-
-    .home-image-slot img {
+    .hero-photo-blob img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
       user-select: none;
       pointer-events: none;
-      border-radius: 0 !important;
-      border: none !important;
-      box-shadow: none !important;
-      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .home-image-slot:hover img {
-      transform: scale(1.05);
+    /* 8 Distinct Organic Blob Shapes (SVG ClipPaths + Organic Border-Radius Fallbacks) */
+    /* Blob 1: Wide horizontal organic pebble with an extended left lobe */
+    .blob-shape-1 {
+      width: clamp(230px, 17vw, 280px);
+      height: clamp(145px, 11vh, 180px);
+      clip-path: url(#blob-clip-1);
+      -webkit-clip-path: url(#blob-clip-1);
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+    /* Blob 2: Asymmetrical tall pebble with a slightly flatter base and rounded dome */
+    .blob-shape-2 {
+      width: clamp(210px, 15vw, 255px);
+      height: clamp(140px, 10.5vh, 175px);
+      clip-path: url(#blob-clip-2);
+      -webkit-clip-path: url(#blob-clip-2);
+      border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    }
+    /* Blob 3: Soft flowing peanut/kidney shape with an organic indented waist */
+    .blob-shape-3 {
+      width: clamp(230px, 17vw, 280px);
+      height: clamp(150px, 11.5vh, 185px);
+      clip-path: url(#blob-clip-3);
+      -webkit-clip-path: url(#blob-clip-3);
+      border-radius: 50% 50% 30% 70% / 50% 60% 40% 60%;
+    }
+    /* Blob 4: Flowing horizontal blob with an extended undulating left lobe */
+    .blob-shape-4 {
+      width: clamp(225px, 16vw, 270px);
+      height: clamp(150px, 11vh, 180px);
+      clip-path: url(#blob-clip-4);
+      -webkit-clip-path: url(#blob-clip-4);
+      border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%;
+    }
+    /* Blob 5: Organic diagonal egg/teardrop with an elongated outer lobe */
+    .blob-shape-5 {
+      width: clamp(235px, 16.5vw, 275px);
+      height: clamp(150px, 11vh, 180px);
+      clip-path: url(#blob-clip-5);
+      -webkit-clip-path: url(#blob-clip-5);
+      border-radius: 40% 60% 40% 60% / 60% 30% 70% 40%;
+    }
+    /* Blob 6: Rounded triangular pebble with soft bulging corners and irregular contour */
+    .blob-shape-6 {
+      width: clamp(225px, 16vw, 270px);
+      height: clamp(145px, 11vh, 175px);
+      clip-path: url(#blob-clip-6);
+      -webkit-clip-path: url(#blob-clip-6);
+      border-radius: 55% 45% 65% 35% / 35% 55% 45% 65%;
+    }
+    /* Blob 7: Smooth wide organic stone with natural undulation along its upper curve */
+    .blob-shape-7 {
+      width: clamp(220px, 15.5vw, 265px);
+      height: clamp(140px, 10.5vh, 175px);
+      clip-path: url(#blob-clip-7);
+      -webkit-clip-path: url(#blob-clip-7);
+      border-radius: 65% 35% 40% 60% / 50% 40% 60% 50%;
+    }
+    /* Blob 8: Asymmetrical tilted pebble with a bulbous bottom-right lobe */
+    .blob-shape-8 {
+      width: clamp(235px, 16.5vw, 280px);
+      height: clamp(150px, 11.5vh, 185px);
+      clip-path: url(#blob-clip-8);
+      -webkit-clip-path: url(#blob-clip-8);
+      border-radius: 45% 55% 70% 30% / 40% 60% 30% 70%;
     }
 
-        /* Exact Percentage Positions & Dimensions Matching Reference Layout (Zero Overlap) */
-    .image-01 { left: 47.1%; top: 0%; width: 17.7%; height: 9.2%; }
-    .image-02 { left: 68.9%; top: 4.7%; width: 8.7%; height: 14.4%; }
-    .image-03 { left: 89.4%; top: 5.9%; width: 10.6%; height: 16.7%; }
-    .image-04 { left: 31.2%; top: 15.1%; width: 11.5%; height: 16.5%; }
-    .image-05 { left: 50.7%; top: 21.4%; width: 14.4%; height: 10.0%; }
-    .image-06 { left: 2.9%; top: 22.5%; width: 15.3%; height: 15.0%; }
-    .image-07 { left: 80.7%; top: 26.7%; width: 5.1%; height: 6.7%; }
-    .image-08 { left: 89.9%; top: 58.4%; width: 8.2%; height: 8.4%; }
-    .image-09 { left: 0%; top: 62.7%; width: 14.6%; height: 11.4%; }
-    .image-10 { left: 64.0%; top: 67.3%; width: 5.7%; height: 8.6%; }
-    .image-11 { left: 30.3%; top: 68.3%; width: 17.6%; height: 21.2%; }
-    .image-12 { left: 73.9%; top: 74.8%; width: 15.0%; height: 12.5%; }
-    .image-13 { left: 55.8%; top: 80.0%; width: 11.3%; height: 17.8%; }
-    .image-14 { left: 10.6%; top: 81.1%; width: 12.0%; height: 15.8%; }
-    .image-15 { left: 93.0%; top: 90.8%; width: 4.6%; height: 6.7%; }
-
-    /* =========================================================
-       LAYER 10: HERO TYPOGRAPHY (STABLE ANCHOR)
-       ========================================================= */
-    .home-identity {
-      position: absolute;
-      top: clamp(32px, 6vh, 64px);
-      left: clamp(28px, 5vw, 80px);
-      z-index: 10;
-      color: var(--hero-text);
-      pointer-events: auto;
+    /* 8 Photographic Positions Around Central Exclusion Zone */
+    /* 1. Upper Left */
+    .photo-pos-upper-left {
+      top: clamp(80px, 10.5vh, 105px);
+      left: clamp(24px, 3.8vw, 60px);
     }
-
-    .home-name {
-      margin: 0;
-      font-family: var(--satoshi);
-      font-size: 42px; /* 42px Satoshi Bold */
-      line-height: 0.96;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      color: var(--potting-soil);
-    }
-
-    /* Final Hero Statement: Exactly Two Lines in Potting Soil Brown (52px Satoshi Bold) */
-    .home-hero-statement {
-      position: absolute;
+    /* 2. Upper Center */
+    .photo-pos-upper-center {
+      top: clamp(74px, 9.5vh, 96px);
       left: 50%;
+      transform: translateX(-50%);
+    }
+    /* 3. Upper Right */
+    .photo-pos-upper-right {
+      top: clamp(80px, 10.5vh, 105px);
+      right: clamp(24px, 3.8vw, 60px);
+    }
+    /* 4. Middle Left (Flanking Headline with wide breathing margin) */
+    .photo-pos-mid-left {
       top: 50%;
-      z-index: 10;
-      width: min(92vw, 1100px);
-      transform: translate(-50%, -50%);
-      margin: 0;
-      color: var(--potting-soil);
-      font-family: var(--satoshi);
-      font-size: 52px; /* 52px Satoshi Bold */
-      line-height: 1.08;
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      text-transform: uppercase;
-      text-align: center;
-      pointer-events: auto;
-      user-select: text;
+      transform: translateY(-50%);
+      left: clamp(20px, 3.2vw, 50px);
+    }
+    /* 5. Middle Right (Flanking Headline with wide breathing margin) */
+    .photo-pos-mid-right {
+      top: 50%;
+      transform: translateY(-50%);
+      right: clamp(20px, 3.2vw, 50px);
+    }
+    /* 6. Lower Left */
+    .photo-pos-lower-left {
+      bottom: clamp(60px, 9vh, 88px);
+      left: clamp(24px, 3.8vw, 60px);
+    }
+    /* 7. Lower Center */
+    .photo-pos-lower-center {
+      bottom: clamp(54px, 8vh, 78px);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    /* 8. Lower Right */
+    .photo-pos-lower-right {
+      bottom: clamp(60px, 9vh, 88px);
+      right: clamp(24px, 3.8vw, 60px);
     }
 
-    .home-hero-title {
-      margin: 0;
-      font-family: var(--satoshi);
-      font-size: 52px; /* 52px Satoshi Bold */
-      line-height: 1.08;
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      text-transform: uppercase;
-      color: var(--potting-soil);
-    }
-
-    .home-hero-title span,
-    .home-hero-statement span {
-      display: block;
-      white-space: nowrap;
-    }
-
-    /* Handwritten Tagline: 24px Caveat directly beneath headline */
-    .home-tagline {
-      margin: 16px 0 0 0;
-      font-family: 'Caveat', cursive, serif;
-      font-size: 24px; /* 24px Caveat */
-      font-weight: 600;
-      line-height: 1.35;
-      letter-spacing: 0.02em;
-      color: var(--potting-soil);
-      text-align: center;
-      text-transform: none;
-      display: block;
-    }
-
-    /* =========================================================
-       LAYER 20: SCROLL INDICATOR
-       ========================================================= */
+    /* Scroll Indicator */
     .home-scroll {
       position: absolute;
       left: 50%;
-      bottom: 28px;
+      bottom: clamp(14px, 2.2vh, 24px);
       z-index: 20;
       transform: translateX(-50%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      color: var(--potting-soil);
+      gap: 4px;
+      color: var(--hero-cream, #F5E8B7);
+      font-family: var(--satoshi);
       font-size: 11px;
-      letter-spacing: 0.2em;
+      font-weight: 600;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
+      text-decoration: none;
+      opacity: 0.85;
       pointer-events: auto;
-      transition: opacity 250ms ease, transform 250ms ease;
-    }
-
-    .home-scroll:hover {
-      opacity: 0.75;
-      transform: translateX(-50%) translateY(2px);
+      will-change: opacity, transform;
+      transition: color 200ms ease;
     }
 
     .home-scroll-arrow {
-      font-size: 20px;
+      font-size: 18px;
       line-height: 1;
       font-weight: 400;
+    }
+
+    /* Accessibility: Respect Prefers-Reduced-Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-scroll-track {
+        height: 100vh !important;
+      }
+      .home-chapter-pinned {
+        position: relative !important;
+      }
+      .hero-photo-blob {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .photo-pos-upper-center {
+        transform: translateX(-50%) !important;
+      }
+      .photo-pos-mid-left {
+        transform: translateY(-50%) !important;
+      }
+      .photo-pos-mid-right {
+        transform: translateY(-50%) !important;
+      }
+      .photo-pos-lower-center {
+        transform: translateX(-50%) !important;
+      }
+      .hero-central-anchor {
+        opacity: 1 !important;
+        transform: translate(-50%, -50%) !important;
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1100px) {
+      .hero-photo-blob {
+        transform: scale(0.85);
+      }
+      .hero-headline {
+        font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+      }
+      .hero-tagline {
+        font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .home-header {
+        padding: 14px 16px 0;
+      }
+      .home-header-inner {
+        padding-bottom: 10px;
+        gap: 8px;
+      }
+      .home-name {
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      .home-connect-btn {
+        padding: 6px 14px;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .hero-stage-container {
+        top: 48px;
+        height: calc(100% - 48px);
+      }
+      .hero-scroll-track {
+        height: 170vh;
+      }
+      .hero-central-anchor {
+        width: 88vw;
+      }
+      .hero-headline {
+        font-size: clamp(1.25rem, 4.8vw, 1.7rem);
+        line-height: 1.15;
+      }
+      .hero-headline span {
+        white-space: normal;
+      }
+      .hero-photo-blob {
+        width: clamp(120px, 28vw, 160px) !important;
+        height: clamp(80px, 18vw, 110px) !important;
+      }
+      .photo-pos-upper-left {
+        top: 65px;
+        left: 12px;
+      }
+      .photo-pos-upper-center {
+        display: none;
+      }
+      .photo-pos-upper-right {
+        top: 65px;
+        right: 12px;
+      }
+      .photo-pos-mid-left,
+      .photo-pos-mid-right {
+        display: none;
+      }
+      .photo-pos-lower-left {
+        bottom: 56px;
+        left: 12px;
+      }
+      .photo-pos-lower-center {
+        display: none;
+      }
+      .photo-pos-lower-right {
+        bottom: 56px;
+        right: 12px;
+      }
     }
 
     /* =========================================================
@@ -551,7 +789,7 @@
 
     .contact-channels {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) 1px minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.45fr) 1px minmax(0, 0.95fr);
       align-items: center;
       gap: 0;
       padding: 2px 0;
@@ -564,11 +802,11 @@
     }
 
     .contact-channel:first-child {
-      padding-right: clamp(12px, 1.8vw, 22px);
+      padding-right: clamp(10px, 1.4vw, 18px);
     }
 
     .contact-channel:last-child {
-      padding-left: clamp(12px, 1.8vw, 22px);
+      padding-left: clamp(12px, 1.6vw, 20px);
     }
 
     .contact-channel-divider {
@@ -594,11 +832,11 @@
       color: var(--java-brown);
       text-decoration: none;
       font-family: var(--satoshi);
-      font-size: clamp(14px, 1.15vw, 16.5px);
+      font-size: clamp(13px, 1.05vw, 15px);
       font-weight: 700;
       letter-spacing: -0.01em;
       transition: color 200ms ease;
-      word-break: break-word;
+      white-space: nowrap;
     }
 
     .contact-channel-link:hover {
@@ -786,442 +1024,114 @@
   </svg>
 
   <!-- =========================================================
-       CHAPTER 1: THE HOMEPAGE (FIRST VIEWPORT)
+       CHAPTER 1: THE HOMEPAGE (SCROLL-DRIVEN INDEPENDENT MOVEMENT)
        ========================================================= -->
-  <main class="home-chapter" id="home">
+  <div class="hero-scroll-track" id="heroScrollTrack">
+    <main class="home-chapter-pinned" id="home" aria-label="Hero Introduction">
 
-    <!-- Layer 0: Yellow Field -->
-    <div class="home-background" aria-hidden="true"></div>
+      <!-- Background: Deep Chocolate Brown -->
+      <div class="home-background" aria-hidden="true"></div>
 
-    <!-- Layer 1: Floating Photographic Image Field (14 Slots) -->
-    <div class="home-image-field" id="homeImageField" aria-hidden="true">
-
-      <!-- Slot 01: Top Center-Edge Landscape (Crop at top edge) -->
-      <div class="home-image-slot image-01" id="home-image-01" data-depth="0.22" data-rotation="0">
-        <div class="photo-surface">
-          <svg viewBox="0 0 360 120" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-            <defs>
-              <filter id="grain-01">
-                <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" result="n" />
-                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0" result="t" />
-                <feBlend in="SourceGraphic" in2="t" mode="overlay" />
-              </filter>
-              <linearGradient id="p-base-01" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#4C515D" />
-                <stop offset="50%" stop-color="#3A3E48" />
-                <stop offset="100%" stop-color="#24262E" />
-              </linearGradient>
-              <radialGradient id="p-light-01" cx="60%" cy="35%" r="65%">
-                <stop offset="0%" stop-color="#DCE3EE" stop-opacity="0.85" />
-                <stop offset="45%" stop-color="#727988" stop-opacity="0.35" />
-                <stop offset="100%" stop-color="#24262E" stop-opacity="0" />
-              </radialGradient>
-              <filter id="p-blur-01"><feGaussianBlur stdDeviation="16" /></filter>
-            </defs>
-            <g filter="url(#grain-01)">
-              <rect width="100%" height="100%" fill="url(#p-base-01)" />
-              <rect width="100%" height="100%" fill="url(#p-light-01)" />
-              <polygon points="-30,60 210,10 370,80 -30,140" fill="#E8EDF6" opacity="0.22" filter="url(#p-blur-01)" />
-              <path d="M-40,90 Q140,65 370,110 L370,130 L-40,130 Z" fill="#1C1E24" opacity="0.55" />
-            </g>
-          </svg>
+      <!-- Minimal Header: Name Left, Connect Right, Divider -->
+      <header class="home-header" id="homeHeader" aria-label="Site Header">
+        <div class="home-header-inner">
+          <h1 class="home-name">PRANAVI RUDRADEV</h1>
+          <a href="#sections-stage" class="home-connect-btn">LET'S CONNECT</a>
         </div>
-      </div>
+        <div class="home-header-divider" aria-hidden="true"></div>
+      </header>
 
-      <!-- Slot 02: Top Right-Center Square -->
-      <div class="home-image-slot image-02" id="home-image-02" data-depth="0.32" data-rotation="1">
-        <div class="photo-surface">
-          <svg viewBox="0 0 280 290" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-            <defs>
-              <filter id="grain-02">
-                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="n" />
-                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.12 0" result="t" />
-                <feBlend in="SourceGraphic" in2="t" mode="overlay" />
-              </filter>
-              <radialGradient id="p-light-02" cx="40%" cy="36%" r="75%">
-                <stop offset="0%" stop-color="#F0F4FA" />
-                <stop offset="35%" stop-color="#C2C9D6" />
-                <stop offset="70%" stop-color="#8C93A2" />
-                <stop offset="100%" stop-color="#5B6170" />
-              </radialGradient>
-              <filter id="p-blur-02"><feGaussianBlur stdDeviation="20" /></filter>
-            </defs>
-            <g filter="url(#grain-02)">
-              <rect width="100%" height="100%" fill="url(#p-light-02)" />
-              <circle cx="44%" cy="34%" r="38%" fill="#FFFFFF" opacity="0.4" filter="url(#p-blur-02)" />
-            </g>
-          </svg>
+      <!-- Pinned Hero Stage -->
+      <div class="hero-stage-container" id="heroStageContainer">
+
+        <!-- Central Protected Headline & Tagline -->
+        <div class="hero-central-anchor" id="heroStatement">
+          <h2 class="hero-headline">
+            <span>RIGHT QUESTIONS</span>
+            <span>REVEAL WHAT OTHERS OVERLOOK.</span>
+          </h2>
+          <p class="hero-tagline">Because there's more to every detail.</p>
         </div>
-      </div>
 
-      <!-- Slot 03: Top Right Square (Touches Right Viewport Edge) -->
-      <div class="home-image-slot image-03" id="home-image-03" data-depth="0.25" data-rotation="-1">
-        <div class="photo-surface">
-          <svg viewBox="0 0 300 300" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-            <defs>
-              <filter id="grain-03">
-                <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" result="n" />
-                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.13 0" result="t" />
-                <feBlend in="SourceGraphic" in2="t" mode="overlay" />
-              </filter>
-              <linearGradient id="p-base-03" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0%" stop-color="#1B1E25" />
-                <stop offset="45%" stop-color="#2D323E" />
-                <stop offset="100%" stop-color="#5A6273" />
-              </linearGradient>
-              <radialGradient id="p-light-03" cx="70%" cy="25%" r="60%">
-                <stop offset="0%" stop-color="#E2E7F0" stop-opacity="0.9" />
-                <stop offset="50%" stop-color="#9BA4B5" stop-opacity="0.4" />
-                <stop offset="100%" stop-color="#2D323E" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <g filter="url(#grain-03)">
-              <rect width="100%" height="100%" fill="url(#p-base-03)" />
-              <rect width="100%" height="100%" fill="url(#p-light-03)" />
-            </g>
-          </svg>
+        <!-- SVG Organic Blob Clip-Path Definitions (Normalized 0..1 objectBoundingBox) -->
+        <svg width="0" height="0" class="svg-blob-defs" style="position: absolute; pointer-events: none; width: 0; height: 0;" aria-hidden="true">
+          <defs>
+            <clipPath id="blob-clip-1" clipPathUnits="objectBoundingBox">
+              <path d="M 0.20 0.12 C 0.44 0.05, 0.72 0.08, 0.88 0.22 C 0.99 0.36, 0.96 0.65, 0.85 0.84 C 0.72 0.97, 0.40 0.96, 0.20 0.88 C 0.04 0.78, 0.02 0.52, 0.08 0.34 C 0.12 0.22, 0.15 0.14, 0.20 0.12 Z" />
+            </clipPath>
+            <clipPath id="blob-clip-2" clipPathUnits="objectBoundingBox">
+              <path d="M 0.32 0.08 C 0.56 0.02, 0.80 0.08, 0.90 0.28 C 0.98 0.46, 0.94 0.74, 0.82 0.88 C 0.68 0.98, 0.34 0.97, 0.18 0.86 C 0.05 0.74, 0.03 0.48, 0.10 0.28 C 0.16 0.14, 0.24 0.10, 0.32 0.08 Z" />
+            </clipPath>
+            <clipPath id="blob-clip-3" clipPathUnits="objectBoundingBox">
+              <path d="M 0.22 0.14 C 0.48 0.04, 0.76 0.08, 0.90 0.26 C 0.99 0.42, 0.94 0.68, 0.82 0.86 C 0.68 0.98, 0.42 0.94, 0.26 0.85 C 0.10 0.74, 0.04 0.50, 0.08 0.32 C 0.12 0.20, 0.16 0.15, 0.22 0.14 Z" />
+            </clipPath>
+            <clipPath id="blob-clip-4" clipPathUnits="objectBoundingBox">
+              <path d="M 0.24 0.10 C 0.54 0.04, 0.82 0.12, 0.92 0.32 C 0.99 0.52, 0.91 0.78, 0.77 0.90 C 0.60 0.99, 0.28 0.96, 0.12 0.83 C 0.02 0.68, 0.02 0.38, 0.12 0.22 C 0.16 0.14, 0.20 0.11, 0.24 0.10 Z" />
+            </clipPath>
+            <clipPath id="blob-clip-5" clipPathUnits="objectBoundingBox">
+              <path d="M 0.28 0.10 C 0.54 0.02, 0.82 0.10, 0.92 0.30 C 0.99 0.52, 0.94 0.80, 0.78 0.92 C 0.60 0.99, 0.30 0.95, 0.15 0.82 C 0.03 0.66, 0.04 0.38, 0.15 0.20 C 0.20 0.12, 0.24 0.11, 0.28 0.10 Z" />
+            </clipPath>
+            <clipPath id="blob-clip-6" clipPathUnits="objectBoundingBox">
+              <path d="M 0.38 0.07 C 0.66 0.04, 0.88 0.20, 0.94 0.46 C 0.98 0.72, 0.82 0.93, 0.58 0.96 C 0.32 0.98, 0.10 0.87, 0.05 0.64 C 0.02 0.40, 0.16 0.12, 0.38 0.07 Z" />
+            </clipPath>
+            <clipPath id="blob-clip-7" clipPathUnits="objectBoundingBox">
+              <path d="M 0.24 0.10 C 0.50 0.04, 0.76 0.07, 0.90 0.24 C 0.99 0.40, 0.96 0.70, 0.83 0.86 C 0.68 0.98, 0.34 0.97, 0.16 0.85 C 0.02 0.72, 0.03 0.44, 0.10 0.26 C 0.15 0.14, 0.19 0.11, 0.24 0.10 Z" />
+            </clipPath>
+            <clipPath id="blob-clip-8" clipPathUnits="objectBoundingBox">
+              <path d="M 0.30 0.08 C 0.58 0.02, 0.85 0.12, 0.93 0.34 C 0.99 0.58, 0.90 0.86, 0.72 0.96 C 0.52 1.00, 0.25 0.94, 0.12 0.78 C 0.02 0.60, 0.04 0.30, 0.18 0.16 C 0.22 0.10, 0.26 0.09, 0.30 0.08 Z" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        <!-- 8 Photographs in Unique Organic Fluid Blob Silhouettes -->
+        <!-- Blob 1: Upper-Left (Ocean Wave) -->
+        <div class="hero-photo-blob blob-shape-1 photo-pos-upper-left" id="blob-01" data-photo="1">
+          <img src="assets/home/home-image-05.jpg" alt="Ocean wave" loading="eager" style="object-position: center 60%;" />
         </div>
-      </div>
 
-      <!-- Slot 04: Top Left-Center Square (Refined Horizon Wash) -->
-      <div class="home-image-slot image-04" id="home-image-04" data-depth="0.28" data-rotation="1">
-        <div class="photo-surface">
-          <svg viewBox="0 0 300 290" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-            <defs>
-              <filter id="grain-04">
-                <feTurbulence type="fractalNoise" baseFrequency="0.76" numOctaves="3" result="n" />
-                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.15 0" result="t" />
-                <feBlend in="SourceGraphic" in2="t" mode="overlay" />
-              </filter>
-              <linearGradient id="p-base-04" x1="0.5" y1="0" x2="0.5" y2="1">
-                <stop offset="0%" stop-color="#343842" />
-                <stop offset="55%" stop-color="#5D6473" />
-                <stop offset="100%" stop-color="#202228" />
-              </linearGradient>
-              <linearGradient id="p-sky-04" x1="0" y1="0" x2="0" y2="0.65">
-                <stop offset="0%" stop-color="#D7DEEB" stop-opacity="0.75" />
-                <stop offset="100%" stop-color="#5D6473" stop-opacity="0" />
-              </linearGradient>
-              <filter id="p-blur-04"><feGaussianBlur stdDeviation="14" /></filter>
-            </defs>
-            <g filter="url(#grain-04)">
-              <rect width="100%" height="100%" fill="url(#p-base-04)" />
-              <rect width="100%" height="65%" fill="url(#p-sky-04)" />
-              <ellipse cx="65%" cy="60%" rx="35%" ry="22%" fill="#FFFFFF" opacity="0.25" filter="url(#p-blur-04)" />
-            </g>
-          </svg>
+        <!-- Blob 2: Upper-Center (Moon) -->
+        <div class="hero-photo-blob blob-shape-2 photo-pos-upper-center" id="blob-02" data-photo="2">
+          <img src="assets/home/home-image-04.jpg" alt="Moon" loading="eager" style="object-position: center;" />
         </div>
-      </div>
 
-      <!-- Slot 05: Above Headline Landscape -->
-      <div class="home-image-slot image-05" id="home-image-05" data-depth="0.18" data-rotation="-1">
-        <div class="photo-surface">
-          <svg viewBox="0 0 320 140" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-            <defs>
-              <filter id="grain-05">
-                <feTurbulence type="fractalNoise" baseFrequency="0.84" numOctaves="3" result="n" />
-                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.12 0" result="t" />
-                <feBlend in="SourceGraphic" in2="t" mode="overlay" />
-              </filter>
-              <radialGradient id="p-light-05" cx="30%" cy="50%" r="65%">
-                <stop offset="0%" stop-color="#C5CDDC" />
-                <stop offset="45%" stop-color="#7B8394" />
-                <stop offset="100%" stop-color="#3B3F4B" />
-              </radialGradient>
-            </defs>
-            <g filter="url(#grain-05)">
-              <rect width="100%" height="100%" fill="url(#p-light-05)" />
-            </g>
-          </svg>
+        <!-- Blob 3: Upper-Right (Architectural Archway) -->
+        <div class="hero-photo-blob blob-shape-3 photo-pos-upper-right" id="blob-03" data-photo="3">
+          <img src="assets/home/home-image-10.jpg" alt="Architectural archway" loading="eager" style="object-position: center 40%;" />
         </div>
-      </div>
 
-      <!-- Slot 06: Upper Left Flank Landscape -->
-      <div class="home-image-slot image-06" id="home-image-06" data-depth="0.20" data-rotation="1">
-        <div class="photo-surface">
-          <svg viewBox="0 0 320 200" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-            <defs>
-              <filter id="grain-06">
-                <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="3" result="n" />
-                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0" result="t" />
-                <feBlend in="SourceGraphic" in2="t" mode="overlay" />
-              </filter>
-              <linearGradient id="p-base-06" x1="0" y1="0.2" x2="1" y2="0.8">
-                <stop offset="0%" stop-color="#2D313A" />
-                <stop offset="50%" stop-color="#4A505F" />
-                <stop offset="100%" stop-color="#1E2026" />
-              </linearGradient>
-              <radialGradient id="p-glow-06" cx="75%" cy="30%" r="55%">
-                <stop offset="0%" stop-color="#E1E6F0" stop-opacity="0.85" />
-                <stop offset="100%" stop-color="#4A505F" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <g filter="url(#grain-06)">
-              <rect width="100%" height="100%" fill="url(#p-base-06)" />
-              <rect width="100%" height="100%" fill="url(#p-glow-06)" />
-            </g>
-          </svg>
+        <!-- Blob 4: Middle-Left (Leopard) -->
+        <div class="hero-photo-blob blob-shape-4 photo-pos-mid-left" id="blob-04" data-photo="4">
+          <img src="assets/home/home-image-12.jpg" alt="Leopard" loading="eager" style="object-position: center 40%;" />
         </div>
-      </div>
 
-      <!-- Slot 07: Upper Right Flank Small Square -->
-      <div class="home-image-slot image-07" id="home-image-07" data-depth="0.35" data-rotation="0">
-        <div class="photo-surface">
-          <svg viewBox="0 0 200 160" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-            <defs>
-              <filter id="grain-07">
-                <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" result="n" />
-                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.12 0" result="t" />
-                <feBlend in="SourceGraphic" in2="t" mode="overlay" />
-              </filter>
-              <radialGradient id="p-light-07" cx="45%" cy="40%" r="60%">
-                <stop offset="0%" stop-color="#C2C9D7" />
-                <stop offset="60%" stop-color="#676D7C" />
-                <stop offset="100%" stop-color="#2F323A" />
-              </radialGradient>
-            </defs>
-            <g filter="url(#grain-07)">
-              <rect width="100%" height="100%" fill="url(#p-light-07)" />
-            </g>
-          </svg>
+        <!-- Blob 5: Middle-Right (Live Music / Concert) -->
+        <div class="hero-photo-blob blob-shape-5 photo-pos-mid-right" id="blob-05" data-photo="5">
+          <img src="assets/home/home-image-03.jpg" alt="Live music concert" loading="eager" style="object-position: 70% center;" />
         </div>
-      </div>
 
-      <!-- Slot 08: Mid-Lower Right Flank Landscape -->
-      <div class="home-image-slot image-08" id="home-image-08" data-depth="0.30" data-rotation="-1">
-        <div class="photo-surface">
-          <svg viewBox="0 0 260 170" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-            <defs>
-              <filter id="grain-08">
-                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="n" />
-                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.13 0" result="t" />
-                <feBlend in="SourceGraphic" in2="t" mode="overlay" />
-              </filter>
-              <linearGradient id="p-base-08" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#555B6A" />
-                <stop offset="50%" stop-color="#343842" />
-                <stop offset="100%" stop-color="#1E2026" />
-              </linearGradient>
-              <radialGradient id="p-light-08" cx="30%" cy="30%" r="55%">
-                <stop offset="0%" stop-color="#CED5E3" stop-opacity="0.85" />
-                <stop offset="100%" stop-color="#343842" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <g filter="url(#grain-08)">
-              <rect width="100%" height="100%" fill="url(#p-base-08)" />
-              <rect width="100%" height="100%" fill="url(#p-light-08)" />
-            </g>
-          </svg>
+        <!-- Blob 6: Lower-Left (Traditional Food) -->
+        <div class="hero-photo-blob blob-shape-6 photo-pos-lower-left" id="blob-06" data-photo="6">
+          <img src="assets/home/home-image-06.jpg" alt="Traditional food photograph" loading="eager" style="object-position: center 30%;" />
         </div>
-      </div>
 
-      <!-- Slot 09: Left Edge Flush Landscape (Crop at Left Edge) -->
-      <div class="home-image-slot image-09" id="home-image-09" data-depth="0.24" data-rotation="0">
-        <div class="photo-surface">
-          <svg viewBox="0 0 320 160" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-            <defs>
-              <filter id="grain-09">
-                <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" result="n" />
-                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0" result="t" />
-                <feBlend in="SourceGraphic" in2="t" mode="overlay" />
-              </filter>
-              <linearGradient id="p-base-09" x1="1" y1="0.5" x2="0" y2="0.5">
-                <stop offset="0%" stop-color="#4C5260" />
-                <stop offset="50%" stop-color="#31353E" />
-                <stop offset="100%" stop-color="#1F2128" />
-              </linearGradient>
-              <radialGradient id="p-light-09" cx="20%" cy="40%" r="65%">
-                <stop offset="0%" stop-color="#D9E0EC" stop-opacity="0.85" />
-                <stop offset="100%" stop-color="#31353E" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <g filter="url(#grain-09)">
-              <rect width="100%" height="100%" fill="url(#p-base-09)" />
-              <rect width="100%" height="100%" fill="url(#p-light-09)" />
-            </g>
-          </svg>
+        <!-- Blob 7: Lower-Center (Water Droplets / Macro) -->
+        <div class="hero-photo-blob blob-shape-7 photo-pos-lower-center" id="blob-07" data-photo="7">
+          <img src="assets/home/home-image-11.jpg" alt="Water droplets macro texture" loading="eager" style="object-position: center;" />
         </div>
-      </div>
 
-      <!-- Slot 10: Below Tagline Small Square -->
-      <div class="home-image-slot image-10" id="home-image-10" data-depth="0.38" data-rotation="1">
-        <div class="photo-surface">
-          <svg viewBox="0 0 200 190" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-            <defs>
-              <filter id="grain-10">
-                <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" result="n" />
-                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.12 0" result="t" />
-                <feBlend in="SourceGraphic" in2="t" mode="overlay" />
-              </filter>
-              <radialGradient id="p-light-10" cx="50%" cy="45%" r="65%">
-                <stop offset="0%" stop-color="#BAC1CD" />
-                <stop offset="55%" stop-color="#595F6D" />
-                <stop offset="100%" stop-color="#2A2D34" />
-              </radialGradient>
-            </defs>
-            <g filter="url(#grain-10)">
-              <rect width="100%" height="100%" fill="url(#p-light-10)" />
-            </g>
-          </svg>
-        </div>
-      </div>
+        <!-- Blob 8: Lower-Right (Fruit Still Life) -->
+        <div class="hero-photo-blob blob-shape-8 photo-pos-lower-right" id="blob-08" data-photo="8">
+          <img src="assets/home/home-image-13.jpg" alt="Fruit still life" loading="eager" style="object-position: center 55%;" />
+        </div>      </div>
 
-      <!-- Slot 11: Below Headline Left Large Landscape -->
-      <div class="home-image-slot image-11" id="home-image-11" data-depth="0.26" data-rotation="-1">
-        <div class="photo-surface">
-          <svg viewBox="0 0 360 270" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-            <defs>
-              <filter id="grain-11">
-                <feTurbulence type="fractalNoise" baseFrequency="0.76" numOctaves="3" result="n" />
-                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0" result="t" />
-                <feBlend in="SourceGraphic" in2="t" mode="overlay" />
-              </filter>
-              <linearGradient id="p-base-11" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#616776" />
-                <stop offset="50%" stop-color="#3D414D" />
-                <stop offset="100%" stop-color="#23262E" />
-              </linearGradient>
-              <radialGradient id="p-light-11" cx="65%" cy="30%" r="65%">
-                <stop offset="0%" stop-color="#E2E8F4" stop-opacity="0.85" />
-                <stop offset="45%" stop-color="#838B9D" stop-opacity="0.35" />
-                <stop offset="100%" stop-color="#23262E" stop-opacity="0" />
-              </radialGradient>
-              <filter id="p-blur-11"><feGaussianBlur stdDeviation="18" /></filter>
-            </defs>
-            <g filter="url(#grain-11)">
-              <rect width="100%" height="100%" fill="url(#p-base-11)" />
-              <rect width="100%" height="100%" fill="url(#p-light-11)" />
-              <ellipse cx="60%" cy="38%" rx="40%" ry="24%" fill="#FFFFFF" opacity="0.25" filter="url(#p-blur-11)" />
-            </g>
-          </svg>
-        </div>
-      </div>
+      <!-- Scroll Indicator (Fades out early as visitor scrolls) -->
+      <a href="#sections-stage" class="home-scroll" id="homeScrollIndicator" aria-label="Scroll down">
+        <span>SCROLL</span>
+        <span class="home-scroll-arrow" aria-hidden="true">↓</span>
+      </a>
 
-      <!-- Slot 12: Lower Right Landscape -->
-      <div class="home-image-slot image-12" id="home-image-12" data-depth="0.40" data-rotation="2">
-        <div class="photo-surface">
-          <svg viewBox="0 0 320 170" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-            <defs>
-              <filter id="grain-12">
-                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="n" />
-                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.13 0" result="t" />
-                <feBlend in="SourceGraphic" in2="t" mode="overlay" />
-              </filter>
-              <linearGradient id="p-base-12" x1="0" y1="0.5" x2="1" y2="0.5">
-                <stop offset="0%" stop-color="#2D3039" />
-                <stop offset="50%" stop-color="#555B69" />
-                <stop offset="100%" stop-color="#1E2027" />
-              </linearGradient>
-              <radialGradient id="p-light-12" cx="50%" cy="40%" r="55%">
-                <stop offset="0%" stop-color="#D4DBE8" stop-opacity="0.8" />
-                <stop offset="100%" stop-color="#1E2027" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <g filter="url(#grain-12)">
-              <rect width="100%" height="100%" fill="url(#p-base-12)" />
-              <rect width="100%" height="100%" fill="url(#p-light-12)" />
-            </g>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Slot 13: Bottom Center Square -->
-      <div class="home-image-slot image-13" id="home-image-13" data-depth="0.22" data-rotation="-1">
-        <div class="photo-surface">
-          <svg viewBox="0 0 300 295" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-            <defs>
-              <filter id="grain-13">
-                <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" result="n" />
-                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.13 0" result="t" />
-                <feBlend in="SourceGraphic" in2="t" mode="overlay" />
-              </filter>
-              <radialGradient id="p-light-13a" cx="25%" cy="30%" r="60%">
-                <stop offset="0%" stop-color="#CCD2DD" />
-                <stop offset="70%" stop-color="#606674" />
-                <stop offset="100%" stop-color="#343741" />
-              </radialGradient>
-              <radialGradient id="p-light-13b" cx="75%" cy="70%" r="50%">
-                <stop offset="0%" stop-color="#9EA4B2" stop-opacity="0.85" />
-                <stop offset="100%" stop-color="#343741" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <g filter="url(#grain-13)">
-              <rect width="100%" height="100%" fill="url(#p-light-13a)" />
-              <rect width="100%" height="100%" fill="url(#p-light-13b)" />
-            </g>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Slot 14: Bottom Left Landscape -->
-      <div class="home-image-slot image-14" id="home-image-14" data-depth="0.45" data-rotation="1">
-        <div class="photo-surface">
-          <svg viewBox="0 0 300 250" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-            <defs>
-              <filter id="grain-14">
-                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="n" />
-                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.13 0" result="t" />
-                <feBlend in="SourceGraphic" in2="t" mode="overlay" />
-              </filter>
-              <linearGradient id="p-base-14" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#BAC1CD" />
-                <stop offset="45%" stop-color="#686E7B" />
-                <stop offset="100%" stop-color="#30333C" />
-              </linearGradient>
-            </defs>
-            <g filter="url(#grain-14)">
-              <rect width="100%" height="100%" fill="url(#p-base-14)" />
-            </g>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Slot 15: Bottom Right Corner Small Square -->
-      <div class="home-image-slot image-15" id="home-image-15" data-depth="0.30" data-rotation="0">
-        <div class="photo-surface">
-          <svg viewBox="0 0 200 185" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
-            <defs>
-              <filter id="grain-15">
-                <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" result="n" />
-                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.12 0" result="t" />
-                <feBlend in="SourceGraphic" in2="t" mode="overlay" />
-              </filter>
-              <radialGradient id="p-light-15" cx="40%" cy="35%" r="65%">
-                <stop offset="0%" stop-color="#CED4E0" />
-                <stop offset="50%" stop-color="#6F7585" />
-                <stop offset="100%" stop-color="#252730" />
-              </radialGradient>
-            </defs>
-            <g filter="url(#grain-15)">
-              <rect width="100%" height="100%" fill="url(#p-light-15)" />
-            </g>
-          </svg>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Layer 10: Top Identity (Scrolls away naturally) -->
-    <header class="home-identity" id="homeIdentity">
-      <h1 class="home-name">PRANAVI RUDRADEV</h1>
-    </header>
-
-    <!-- Layer 10: Final Hero Statement (Stable Anchor above image field) -->
-    <div class="home-hero-statement optical-warp-target" id="heroStatement">
-      <h2 class="home-hero-title">
-        <span>RIGHT QUESTIONS</span>
-        <span>REVEAL WHAT OTHERS OVERLOOK.</span>
-      </h2>
-      <p class="home-tagline">Because there's more to every detail.</p>
-    </div>
-
-    <!-- Layer 20: Scroll Indicator -->
-    <a href="#sections-stage" class="home-scroll" aria-label="Scroll to portfolio worlds">
-      <span>SCROLL</span>
-      <span class="home-scroll-arrow" aria-hidden="true">↓</span>
-    </a>
-
-  </main>
+    </main>
+  </div>
 
   <!-- =========================================================
        CHAPTER 2: NAVIGATION & CONTACT INTERFACE (TWO-COLUMN)
@@ -1399,44 +1309,210 @@
       targetMouse.y = (e.clientY / window.innerHeight - 0.5) * 2;
     }, { passive: true });
 
-    function renderParallaxLoop() {
-      // Smooth inertia interpolation
-      currentMouse.x += (targetMouse.x - currentMouse.x) * smoothing;
-      currentMouse.y += (targetMouse.y - currentMouse.y) * smoothing;
+    /* =========================================================
+       SCROLL-DRIVEN INDEPENDENT PHOTOGRAPH MOVEMENT ENGINE
+       ========================================================= */
+    const PHOTO_TRAJECTORIES = [
+      // 1. Upper Left (Ocean Wave): moves outward towards upper-left, decreases in size
+      {
+        id: 'blob-01',
+        startProgress: 0.00,
+        endProgress: 0.70,
+        moveX: -260,
+        moveY: 6,
+        scaleStart: 1.0,
+        scaleEnd: 0.92,
+        fadeStart: 0.12,
+        fadeEnd: 0.38
+      },
+      // 2. Upper Center (Moon): drifts gradually downward/left, fades out completely before header
+      {
+        id: 'blob-02',
+        baseTransform: 'translateX(-50%)',
+        startProgress: 0.02,
+        endProgress: 0.65,
+        moveX: -25,
+        moveY: 6,
+        scaleStart: 1.0,
+        scaleEnd: 0.94,
+        fadeStart: 0.08,
+        fadeEnd: 0.30
+      },
+      // 3. Upper Right (Archway): moves towards upper-right, slightly increases in size
+      {
+        id: 'blob-03',
+        startProgress: 0.01,
+        endProgress: 0.70,
+        moveX: 260,
+        moveY: 6,
+        scaleStart: 1.0,
+        scaleEnd: 1.06,
+        fadeStart: 0.12,
+        fadeEnd: 0.38
+      },
+      // 4. Middle Left (Leopard): moves towards left edge, slightly upwards, away from headline
+      {
+        id: 'blob-04',
+        baseTransform: 'translateY(-50%)',
+        startProgress: 0.02,
+        endProgress: 0.85,
+        moveX: -300,
+        moveY: -20,
+        scaleStart: 1.0,
+        scaleMid: 1.04,
+        scaleEnd: 0.95,
+        fadeStart: 0.40,
+        fadeEnd: 0.75
+      },
+      // 5. Middle Right (Concert): moves towards right edge, slightly downwards, different speed
+      {
+        id: 'blob-05',
+        baseTransform: 'translateY(-50%)',
+        startProgress: 0.04,
+        endProgress: 0.85,
+        moveX: 300,
+        moveY: 25,
+        scaleStart: 1.0,
+        scaleEnd: 0.94,
+        fadeStart: 0.40,
+        fadeEnd: 0.75
+      },
+      // 6. Lower Left (Food): moves diagonally towards lower-left, slightly decreases in size
+      {
+        id: 'blob-06',
+        startProgress: 0.02,
+        endProgress: 0.86,
+        moveX: -240,
+        moveY: 180,
+        scaleStart: 1.0,
+        scaleEnd: 0.92,
+        fadeStart: 0.35,
+        fadeEnd: 0.75
+      },
+      // 7. Lower Center (Water Droplets): moves gradually downwards with subtle drift to right
+      {
+        id: 'blob-07',
+        baseTransform: 'translateX(-50%)',
+        startProgress: 0.05,
+        endProgress: 0.84,
+        moveX: 35,
+        moveY: 200,
+        scaleStart: 1.0,
+        scaleEnd: 1.04,
+        fadeStart: 0.35,
+        fadeEnd: 0.72
+      },
+      // 8. Lower Right (Fruit Still Life): moves diagonally towards lower-right, increases then moves out
+      {
+        id: 'blob-08',
+        startProgress: 0.01,
+        endProgress: 0.88,
+        moveX: 240,
+        moveY: 190,
+        scaleStart: 1.0,
+        scaleMid: 1.06,
+        scaleEnd: 0.95,
+        fadeStart: 0.38,
+        fadeEnd: 0.78
+      }
+    ];
 
-      const scrollY = window.scrollY;
+    const scrollTrack = document.getElementById('heroScrollTrack');
+    const heroAnchorEl = document.getElementById('heroStatement');
+    const scrollIndicatorEl = document.getElementById('homeScrollIndicator');
+    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Apply transform directly to the .home-image-slot container
-      imageSlots.forEach((slot, i) => {
-        const depth = parseFloat(slot.dataset.depth) || 0.25;
-        const baseRot = parseFloat(slot.dataset.rotation) || 0;
+    // Cache photo element references
+    const photoElements = PHOTO_TRAJECTORIES.map(t => ({
+      ...t,
+      el: document.getElementById(t.id)
+    }));
 
-        const moveX = currentMouse.x * maxX * depth;
-        const moveY = (currentMouse.y * maxY * depth) + (scrollY * depth * 0.35);
+    function updateHeroScrollAnimation() {
+      if (isReducedMotion || !scrollTrack) return;
 
-        const transformVal = `translate3d(${moveX.toFixed(2)}px, ${moveY.toFixed(2)}px, 0) rotate(${baseRot}deg)`;
-        slot.style.transform = transformVal;
+      const trackRect = scrollTrack.getBoundingClientRect();
+      const maxScroll = scrollTrack.offsetHeight - window.innerHeight;
+      if (maxScroll <= 0) return;
 
-        if (mirrorSlots[i]) {
-          mirrorSlots[i].style.transform = transformVal;
+      const currentScroll = -trackRect.top;
+      const progress = Math.max(0, Math.min(1, currentScroll / maxScroll));
+
+      // 1. Update each photograph along its independent trajectory
+      photoElements.forEach(item => {
+        if (!item.el) return;
+
+        // Local progress clamped [0, 1]
+        let localProgress = 0;
+        if (progress > item.startProgress) {
+          localProgress = Math.min(1, (progress - item.startProgress) / (item.endProgress - item.startProgress));
         }
+
+        // Smooth cubic Hermite interpolation
+        const ease = localProgress * localProgress * (3 - 2 * localProgress);
+
+        const currentX = item.moveX * ease;
+        const currentY = item.moveY * ease;
+
+        // Scale interpolation (handling optional mid-scale)
+        let currentScale = item.scaleStart;
+        if (item.scaleMid) {
+          if (localProgress <= 0.5) {
+            const p = localProgress / 0.5;
+            currentScale = item.scaleStart + (item.scaleMid - item.scaleStart) * p;
+          } else {
+            const p = (localProgress - 0.5) / 0.5;
+            currentScale = item.scaleMid + (item.scaleEnd - item.scaleMid) * p;
+          }
+        } else {
+          currentScale = item.scaleStart + (item.scaleEnd - item.scaleStart) * ease;
+        }
+
+        // Opacity interpolation (smooth fade-out towards end of travel)
+        let currentOpacity = 1.0;
+        if (progress >= item.fadeStart) {
+          const fadeRange = item.fadeEnd - item.fadeStart;
+          const fadeProgress = Math.min(1, (progress - item.fadeStart) / fadeRange);
+          currentOpacity = Math.max(0, 1.0 - fadeProgress);
+        }
+
+        const base = item.baseTransform ? `${item.baseTransform} ` : '';
+        item.el.style.transform = `${base}translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) scale(${currentScale.toFixed(3)})`;
+        item.el.style.opacity = currentOpacity.toFixed(3);
       });
 
-      // Typography acts as stable anchor
-      if (heroStatementEl) {
-        const textMoveX = currentMouse.x * 3.5;
-        const textMoveY = currentMouse.y * 2.5;
-        const heroTransform = `translate(calc(-50% + ${textMoveX.toFixed(2)}px), calc(-50% + ${textMoveY.toFixed(2)}px))`;
-        heroStatementEl.style.transform = heroTransform;
-        if (mirrorHero) {
-          mirrorHero.style.transform = heroTransform;
-        }
+      // 2. Headline & Tagline: COMPLETELY STATIONARY throughout the entire photo animation
+      // (Never animated, never moved, never faded out separately)
+      if (heroAnchorEl) {
+        heroAnchorEl.style.opacity = '1';
+        heroAnchorEl.style.transform = 'translate(-50%, -50%)';
       }
 
-      requestAnimationFrame(renderParallaxLoop);
+      // 3. Scroll indicator fades out early as user begins deliberate scrolling (0%-25%)
+      if (scrollIndicatorEl) {
+        const indOpacity = Math.max(0, 1.0 - (progress / 0.22));
+        scrollIndicatorEl.style.opacity = indOpacity.toFixed(3);
+        scrollIndicatorEl.style.transform = `translateX(-50%) translateY(${(progress * 15).toFixed(1)}px)`;
+      }
     }
 
-    renderParallaxLoop();
+    let isScrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (!isScrollTicking) {
+        requestAnimationFrame(() => {
+          updateHeroScrollAnimation();
+          isScrollTicking = false;
+        });
+        isScrollTicking = true;
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      updateHeroScrollAnimation();
+    }, { passive: true });
+
+    // Initial pass on page load
+    updateHeroScrollAnimation();
 
     /* =========================================================
        2. REUSABLE IMAGE INJECTION API
