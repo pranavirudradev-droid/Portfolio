@@ -1,9 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-hero-pinned">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pranavi Rudradev — Portfolio</title>
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  </script>
 
   <!-- =========================================================
        TYPOGRAPHY: SATOSHI (CENTRALIZED FONT DEFINITION)
@@ -11,10 +20,10 @@
   <link rel="stylesheet" href="assets/fonts/satoshi.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
   <style>
     @import url('https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400,300&display=swap');
-    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap');
 
     /* =========================================================
        DESIGN TOKENS & COLOURS
@@ -58,7 +67,6 @@
     }
 
     html {
-      scroll-behavior: smooth;
       background: var(--hero-bg-chocolate);
     }
 
@@ -70,6 +78,12 @@
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+    }
+
+    html.is-hero-pinned, body.is-hero-pinned {
+      overflow: hidden !important;
+      height: 100vh !important;
+      overscroll-behavior: none !important;
     }
 
     img {
@@ -88,7 +102,8 @@
     .hero-scroll-track {
       position: relative;
       width: 100%;
-      height: 220vh; /* 100vh viewport + 120vh scroll distance (~5 seconds natural scroll) */
+      height: 100vh;
+      min-height: 100vh;
     }
 
     .home-chapter-pinned {
@@ -120,7 +135,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      z-index: 25;
+      z-index: 30;
       background: var(--hero-bg-chocolate, #281309);
       padding: clamp(18px, 2.8vh, 30px) clamp(24px, 4vw, 56px) 0;
       box-sizing: border-box;
@@ -139,7 +154,8 @@
     .home-name {
       margin: 0;
       font-family: var(--satoshi);
-      font-size: clamp(13px, 1.3vw, 20px);
+      font-size: 42px; /* fallback desktop reference */
+      font-size: clamp(13px, 1.3vw, 20px); /* 42px Satoshi Bold */
       font-weight: 700;
       letter-spacing: -0.02em;
       text-transform: uppercase;
@@ -178,13 +194,15 @@
       background: var(--hero-divider, rgba(245, 232, 183, 0.16));
     }
 
-    /* Pinned Hero Stage Container */
+    /* Pinned Hero Stage Container (Positioned Below Header Divider) */
     .hero-stage-container {
       position: absolute;
-      top: 74px;
+      top: var(--header-height, 75px);
       left: 0;
+      right: 0;
+      bottom: 0;
       width: 100%;
-      height: calc(100% - 74px);
+      height: calc(100% - var(--header-height, 75px));
       overflow: hidden;
       pointer-events: none;
       z-index: 5;
@@ -203,15 +221,22 @@
       align-items: center;
       justify-content: center;
       user-select: text;
-      pointer-events: auto;
+      pointer-events: none;
       z-index: 10;
+      opacity: 0;
       will-change: opacity, transform;
+      transition: opacity 320ms ease, transform 320ms ease;
+    }
+
+    .hero-central-anchor.is-visible {
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .hero-headline {
       margin: 0 0 12px 0;
       font-family: var(--satoshi);
-      font-size: clamp(1.65rem, 2.75vw, 2.75rem);
+      font-size: clamp(1.65rem, 2.75vw, 2.75rem); /* 52px Satoshi Bold */
       line-height: 1.1;
       font-weight: 700;
       letter-spacing: -0.035em;
@@ -227,152 +252,120 @@
 
     .hero-tagline {
       margin: 0;
-      font-family: 'Caveat', cursive, serif;
-      font-size: clamp(1.15rem, 1.45vw, 1.5rem);
+      font-family: 'Georgia', 'Newsreader', Garamond, 'Times New Roman', serif;
+      font-size: clamp(1.15rem, 1.45vw, 1.5rem); /* 24px Caveat fallback */
       font-style: italic;
-      font-weight: 600;
+      font-weight: 400;
       line-height: 1.35;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       color: rgba(245, 232, 183, 0.92);
       text-align: center;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     /* =========================================================
-       ORGANIC BLOB PHOTOGRAPHS: UNIQUE SILHOUETTES & FLUID MASKS
+       CINEMATIC PHOTO-IN-PHOTO INFINITE ZOOM ENGINE
        ========================================================= */
-    .hero-photo-blob {
+    .zoom-cinema-viewport {
       position: absolute;
-      overflow: hidden;
-      background: rgba(40, 19, 9, 0.4);
-      pointer-events: auto;
-      will-change: transform, opacity;
-      transform-origin: center center;
-      transition: filter 300ms ease;
-    }
-
-    .hero-photo-blob:hover {
-      filter: brightness(1.05) contrast(1.04);
-    }
-
-    .hero-photo-blob img {
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      display: block;
+      overflow: hidden;
+      pointer-events: none;
       user-select: none;
+      z-index: 2;
+    }
+
+    .zoom-world {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      transform-origin: 0 0;
+      will-change: transform, opacity;
+      opacity: 0;
+      visibility: hidden;
       pointer-events: none;
     }
 
-    /* 8 Distinct Organic Blob Shapes (SVG ClipPaths + Organic Border-Radius Fallbacks) */
-    /* Blob 1: Wide horizontal organic pebble with an extended left lobe */
-    .blob-shape-1 {
-      width: clamp(230px, 17vw, 280px);
-      height: clamp(145px, 11vh, 180px);
-      clip-path: url(#blob-clip-1);
-      -webkit-clip-path: url(#blob-clip-1);
-      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-    }
-    /* Blob 2: Asymmetrical tall pebble with a slightly flatter base and rounded dome */
-    .blob-shape-2 {
-      width: clamp(210px, 15vw, 255px);
-      height: clamp(140px, 10.5vh, 175px);
-      clip-path: url(#blob-clip-2);
-      -webkit-clip-path: url(#blob-clip-2);
-      border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-    }
-    /* Blob 3: Soft flowing peanut/kidney shape with an organic indented waist */
-    .blob-shape-3 {
-      width: clamp(230px, 17vw, 280px);
-      height: clamp(150px, 11.5vh, 185px);
-      clip-path: url(#blob-clip-3);
-      -webkit-clip-path: url(#blob-clip-3);
-      border-radius: 50% 50% 30% 70% / 50% 60% 40% 60%;
-    }
-    /* Blob 4: Flowing horizontal blob with an extended undulating left lobe */
-    .blob-shape-4 {
-      width: clamp(225px, 16vw, 270px);
-      height: clamp(150px, 11vh, 180px);
-      clip-path: url(#blob-clip-4);
-      -webkit-clip-path: url(#blob-clip-4);
-      border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%;
-    }
-    /* Blob 5: Organic diagonal egg/teardrop with an elongated outer lobe */
-    .blob-shape-5 {
-      width: clamp(235px, 16.5vw, 275px);
-      height: clamp(150px, 11vh, 180px);
-      clip-path: url(#blob-clip-5);
-      -webkit-clip-path: url(#blob-clip-5);
-      border-radius: 40% 60% 40% 60% / 60% 30% 70% 40%;
-    }
-    /* Blob 6: Rounded triangular pebble with soft bulging corners and irregular contour */
-    .blob-shape-6 {
-      width: clamp(225px, 16vw, 270px);
-      height: clamp(145px, 11vh, 175px);
-      clip-path: url(#blob-clip-6);
-      -webkit-clip-path: url(#blob-clip-6);
-      border-radius: 55% 45% 65% 35% / 35% 55% 45% 65%;
-    }
-    /* Blob 7: Smooth wide organic stone with natural undulation along its upper curve */
-    .blob-shape-7 {
-      width: clamp(220px, 15.5vw, 265px);
-      height: clamp(140px, 10.5vh, 175px);
-      clip-path: url(#blob-clip-7);
-      -webkit-clip-path: url(#blob-clip-7);
-      border-radius: 65% 35% 40% 60% / 50% 40% 60% 50%;
-    }
-    /* Blob 8: Asymmetrical tilted pebble with a bulbous bottom-right lobe */
-    .blob-shape-8 {
-      width: clamp(235px, 16.5vw, 280px);
-      height: clamp(150px, 11.5vh, 185px);
-      clip-path: url(#blob-clip-8);
-      -webkit-clip-path: url(#blob-clip-8);
-      border-radius: 45% 55% 70% 30% / 40% 60% 30% 70%;
+    .zoom-world.is-active {
+      opacity: 1;
+      visibility: visible;
     }
 
-    /* 8 Photographic Positions Around Central Exclusion Zone */
-    /* 1. Upper Left */
-    .photo-pos-upper-left {
-      top: clamp(80px, 10.5vh, 105px);
-      left: clamp(24px, 3.8vw, 60px);
+    .zoom-base-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
     }
-    /* 2. Upper Center */
-    .photo-pos-upper-center {
-      top: clamp(74px, 9.5vh, 96px);
-      left: 50%;
-      transform: translateX(-50%);
+
+    .zoom-img-base {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      image-rendering: high-quality;
     }
-    /* 3. Upper Right */
-    .photo-pos-upper-right {
-      top: clamp(80px, 10.5vh, 105px);
-      right: clamp(24px, 3.8vw, 60px);
+
+    .zoom-embed-frame {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      overflow: visible;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform;
     }
-    /* 4. Middle Left (Flanking Headline with wide breathing margin) */
-    .photo-pos-mid-left {
-      top: 50%;
-      transform: translateY(-50%);
-      left: clamp(20px, 3.2vw, 50px);
+
+    .zoom-embed-mask {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: visible;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 80%);
+      will-change: mask-image, -webkit-mask-image, filter;
     }
-    /* 5. Middle Right (Flanking Headline with wide breathing margin) */
-    .photo-pos-mid-right {
-      top: 50%;
-      transform: translateY(-50%);
-      right: clamp(20px, 3.2vw, 50px);
+
+    .zoom-img-embed {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      image-rendering: high-quality;
     }
-    /* 6. Lower Left */
-    .photo-pos-lower-left {
-      bottom: clamp(60px, 9vh, 88px);
-      left: clamp(24px, 3.8vw, 60px);
+
+    /* Subtle natural color camouflage filters to marry tone boundaries seamlessly */
+    .zoom-world-0 .zoom-embed-mask {
+      filter: saturate(0.85) brightness(0.92) contrast(1.08);
     }
-    /* 7. Lower Center */
-    .photo-pos-lower-center {
-      bottom: clamp(54px, 8vh, 78px);
-      left: 50%;
-      transform: translateX(-50%);
+    .zoom-world-1 .zoom-embed-mask {
+      filter: brightness(0.92) contrast(1.10) saturate(0.90);
     }
-    /* 8. Lower Right */
-    .photo-pos-lower-right {
-      bottom: clamp(60px, 9vh, 88px);
-      right: clamp(24px, 3.8vw, 60px);
+    .zoom-world-2 .zoom-embed-mask {
+      filter: brightness(0.96) contrast(1.1);
     }
 
     /* Scroll Indicator */
@@ -396,7 +389,7 @@
       opacity: 0.85;
       pointer-events: auto;
       will-change: opacity, transform;
-      transition: color 200ms ease;
+      transition: opacity 350ms ease, color 200ms ease;
     }
 
     .home-scroll-arrow {
@@ -413,21 +406,18 @@
       .home-chapter-pinned {
         position: relative !important;
       }
+      .zoom-world {
+        opacity: 0 !important;
+        visibility: hidden !important;
+      }
+      .zoom-world-0 {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+      }
       .hero-photo-blob {
         opacity: 1 !important;
         transform: none !important;
-      }
-      .photo-pos-upper-center {
-        transform: translateX(-50%) !important;
-      }
-      .photo-pos-mid-left {
-        transform: translateY(-50%) !important;
-      }
-      .photo-pos-mid-right {
-        transform: translateY(-50%) !important;
-      }
-      .photo-pos-lower-center {
-        transform: translateX(-50%) !important;
       }
       .hero-central-anchor {
         opacity: 1 !important;
@@ -437,10 +427,8 @@
 
     /* Responsive Breakpoints */
     @media (max-width: 1100px) {
-      .hero-photo-blob {
-        transform: scale(0.85);
-      }
-      .hero-headline {
+      .hero-headline,
+      .section-title {
         font-size: clamp(1.4rem, 3.2vw, 2.2rem);
       }
       .hero-tagline {
@@ -470,7 +458,7 @@
         height: calc(100% - 48px);
       }
       .hero-scroll-track {
-        height: 170vh;
+        height: 180vh;
       }
       .hero-central-anchor {
         width: 88vw;
@@ -483,35 +471,19 @@
         white-space: normal;
       }
       .hero-photo-blob {
-        width: clamp(120px, 28vw, 160px) !important;
-        height: clamp(80px, 18vw, 110px) !important;
+        width: clamp(110px, 26vw, 150px) !important;
+        height: clamp(75px, 16vw, 100px) !important;
       }
-      .photo-pos-upper-left {
-        top: 65px;
-        left: 12px;
-      }
-      .photo-pos-upper-center {
-        display: none;
-      }
-      .photo-pos-upper-right {
-        top: 65px;
-        right: 12px;
-      }
-      .photo-pos-mid-left,
-      .photo-pos-mid-right {
-        display: none;
-      }
-      .photo-pos-lower-left {
-        bottom: 56px;
-        left: 12px;
-      }
-      .photo-pos-lower-center {
-        display: none;
-      }
-      .photo-pos-lower-right {
-        bottom: 56px;
-        right: 12px;
-      }
+      .blob-pos-water { top: 60px; left: 10px; }
+      .blob-pos-moon { display: none; }
+      .blob-pos-wave { top: 60px; right: 10px; }
+      .blob-pos-food { display: none; }
+      .blob-pos-leopard { top: 38%; left: 8px; }
+      .blob-pos-arch { top: 38%; right: 8px; }
+      .blob-pos-fruit { bottom: 50px; left: 10px; }
+      .blob-pos-stairs { display: none; }
+      .blob-pos-ant { display: none; }
+      .blob-pos-wildlife { bottom: 50px; right: 10px; }
     }
 
     /* =========================================================
@@ -564,13 +536,18 @@
       will-change: transform;
     }
 
-    #homeLensMirror,
-    #sectionsLensMirror {
+    .fisheye-mirror-page-root {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      min-height: 200vh;
+      transform-origin: 0 0;
       pointer-events: none !important;
       user-select: none !important;
     }
 
-    #sectionsLensMirror * {
+    .fisheye-mirror-page-root * {
       pointer-events: none !important;
       user-select: none !important;
     }
@@ -692,10 +669,11 @@
       margin: 0;
       color: var(--tab-text);
       font-family: var(--satoshi);
-      font-size: clamp(26px, 2.7vw, 36px);
-      line-height: 1.08;
+      font-size: clamp(1.65rem, 2.75vw, 2.75rem); /* Matches hero statement visual scale and prominence */
+      line-height: 1.1;
       font-weight: 700;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
       transition: transform 240ms ease, color 240ms ease;
     }
 
@@ -759,7 +737,7 @@
     .contact-rule {
       border: none;
       height: 1px;
-      background: rgba(74, 46, 39, 0.22);
+      background: #4A2E2738;
       margin: clamp(16px, 2.2vh, 22px) 0;
       width: 100%;
     }
@@ -784,7 +762,7 @@
       font-size: clamp(14px, 1.15vw, 16.5px);
       line-height: 1.48;
       font-weight: 500;
-      color: rgba(74, 46, 39, 0.88);
+      color: #4A2E27E0;
     }
 
     .contact-channels {
@@ -813,7 +791,7 @@
       width: 1px;
       height: 100%;
       min-height: 44px;
-      background: rgba(74, 46, 39, 0.24);
+      background: #4A2E273D;
     }
 
     .contact-channel-label {
@@ -822,7 +800,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(74, 46, 39, 0.72);
+      color: #4A2E27B8;
     }
 
     .contact-channel-link {
@@ -856,7 +834,7 @@
 
     .contact-card-bottom-accent {
       height: 1px;
-      background: rgba(74, 46, 39, 0.22);
+      background: #4A2E2738;
       margin-top: clamp(18px, 2.4vh, 24px);
       width: 100%;
     }
@@ -960,7 +938,7 @@
         display: none;
       }
       .section-title {
-        font-size: clamp(24px, 6.5vw, 32px);
+        font-size: clamp(1.25rem, 4.8vw, 1.7rem);
       }
       .section-number {
         font-size: 12px;
@@ -1008,7 +986,7 @@
   </style>
 </head>
 
-<body>
+<body class="is-hero-pinned">
 
   <!-- =========================================================
        SVG OPTICAL BARREL DISTORTION DISPLACEMENT ENGINE
@@ -1036,7 +1014,7 @@
       <header class="home-header" id="homeHeader" aria-label="Site Header">
         <div class="home-header-inner">
           <h1 class="home-name">PRANAVI RUDRADEV</h1>
-          <a href="#sections-stage" class="home-connect-btn">LET'S CONNECT</a>
+          <a href="javascript:void(0)" class="home-connect-btn">LET'S CONNECT</a>
         </div>
         <div class="home-header-divider" aria-hidden="true"></div>
       </header>
@@ -1053,79 +1031,72 @@
           <p class="hero-tagline">Because there's more to every detail.</p>
         </div>
 
-        <!-- SVG Organic Blob Clip-Path Definitions (Normalized 0..1 objectBoundingBox) -->
-        <svg width="0" height="0" class="svg-blob-defs" style="position: absolute; pointer-events: none; width: 0; height: 0;" aria-hidden="true">
-          <defs>
-            <clipPath id="blob-clip-1" clipPathUnits="objectBoundingBox">
-              <path d="M 0.20 0.12 C 0.44 0.05, 0.72 0.08, 0.88 0.22 C 0.99 0.36, 0.96 0.65, 0.85 0.84 C 0.72 0.97, 0.40 0.96, 0.20 0.88 C 0.04 0.78, 0.02 0.52, 0.08 0.34 C 0.12 0.22, 0.15 0.14, 0.20 0.12 Z" />
-            </clipPath>
-            <clipPath id="blob-clip-2" clipPathUnits="objectBoundingBox">
-              <path d="M 0.32 0.08 C 0.56 0.02, 0.80 0.08, 0.90 0.28 C 0.98 0.46, 0.94 0.74, 0.82 0.88 C 0.68 0.98, 0.34 0.97, 0.18 0.86 C 0.05 0.74, 0.03 0.48, 0.10 0.28 C 0.16 0.14, 0.24 0.10, 0.32 0.08 Z" />
-            </clipPath>
-            <clipPath id="blob-clip-3" clipPathUnits="objectBoundingBox">
-              <path d="M 0.22 0.14 C 0.48 0.04, 0.76 0.08, 0.90 0.26 C 0.99 0.42, 0.94 0.68, 0.82 0.86 C 0.68 0.98, 0.42 0.94, 0.26 0.85 C 0.10 0.74, 0.04 0.50, 0.08 0.32 C 0.12 0.20, 0.16 0.15, 0.22 0.14 Z" />
-            </clipPath>
-            <clipPath id="blob-clip-4" clipPathUnits="objectBoundingBox">
-              <path d="M 0.24 0.10 C 0.54 0.04, 0.82 0.12, 0.92 0.32 C 0.99 0.52, 0.91 0.78, 0.77 0.90 C 0.60 0.99, 0.28 0.96, 0.12 0.83 C 0.02 0.68, 0.02 0.38, 0.12 0.22 C 0.16 0.14, 0.20 0.11, 0.24 0.10 Z" />
-            </clipPath>
-            <clipPath id="blob-clip-5" clipPathUnits="objectBoundingBox">
-              <path d="M 0.28 0.10 C 0.54 0.02, 0.82 0.10, 0.92 0.30 C 0.99 0.52, 0.94 0.80, 0.78 0.92 C 0.60 0.99, 0.30 0.95, 0.15 0.82 C 0.03 0.66, 0.04 0.38, 0.15 0.20 C 0.20 0.12, 0.24 0.11, 0.28 0.10 Z" />
-            </clipPath>
-            <clipPath id="blob-clip-6" clipPathUnits="objectBoundingBox">
-              <path d="M 0.38 0.07 C 0.66 0.04, 0.88 0.20, 0.94 0.46 C 0.98 0.72, 0.82 0.93, 0.58 0.96 C 0.32 0.98, 0.10 0.87, 0.05 0.64 C 0.02 0.40, 0.16 0.12, 0.38 0.07 Z" />
-            </clipPath>
-            <clipPath id="blob-clip-7" clipPathUnits="objectBoundingBox">
-              <path d="M 0.24 0.10 C 0.50 0.04, 0.76 0.07, 0.90 0.24 C 0.99 0.40, 0.96 0.70, 0.83 0.86 C 0.68 0.98, 0.34 0.97, 0.16 0.85 C 0.02 0.72, 0.03 0.44, 0.10 0.26 C 0.15 0.14, 0.19 0.11, 0.24 0.10 Z" />
-            </clipPath>
-            <clipPath id="blob-clip-8" clipPathUnits="objectBoundingBox">
-              <path d="M 0.30 0.08 C 0.58 0.02, 0.85 0.12, 0.93 0.34 C 0.99 0.58, 0.90 0.86, 0.72 0.96 C 0.52 1.00, 0.25 0.94, 0.12 0.78 C 0.02 0.60, 0.04 0.30, 0.18 0.16 C 0.22 0.10, 0.26 0.09, 0.30 0.08 Z" />
-            </clipPath>
-          </defs>
-        </svg>
+        <!-- =========================================================
+             CINEMATIC PHOTO-IN-PHOTO ZOOM-IN UNIVERSE
+             Wave -> Ant -> Water Droplets -> Moon -> Hero Statement
+             ========================================================= -->
+        <div class="zoom-cinema-viewport" id="zoomCinemaViewport">
+          <!-- World 0: WAVE (Parent) with camouflaged embedded ANT (Child) -->
+          <div class="zoom-world zoom-world-0 is-active" data-world="0" id="zoomWorld0">
+            <div class="zoom-base-layer">
+              <img src="assets/home/zoom/01-wave.jpg" alt="Ocean wave" class="zoom-img zoom-img-base" loading="eager" />
+            </div>
+            <div class="zoom-embed-frame" style="left: 64.0%; top: 52.8%; width: 5.5%; height: 5.5%;">
+              <div class="zoom-embed-mask">
+                <img src="assets/home/zoom/02-ant.jpg" alt="Ant silhouette" class="zoom-img zoom-img-embed" loading="eager" />
+              </div>
+            </div>
+          </div>
 
-        <!-- 8 Photographs in Unique Organic Fluid Blob Silhouettes -->
-        <!-- Blob 1: Upper-Left (Ocean Wave) -->
-        <div class="hero-photo-blob blob-shape-1 photo-pos-upper-left" id="blob-01" data-photo="1">
-          <img src="assets/home/home-image-05.jpg" alt="Ocean wave" loading="eager" style="object-position: center 60%;" />
+          <!-- World 1: ANT (Parent) with camouflaged embedded WATER DROPLETS (Child) -->
+          <div class="zoom-world zoom-world-1" data-world="1" id="zoomWorld1">
+            <div class="zoom-base-layer">
+              <img src="assets/home/zoom/02-ant.jpg" alt="Ant silhouette" class="zoom-img zoom-img-base" loading="eager" />
+            </div>
+            <div class="zoom-embed-frame" style="left: 39.5%; top: 62.8%; width: 5.0%; height: 5.0%;">
+              <div class="zoom-embed-mask">
+                <img src="assets/home/zoom/03-water.jpg" alt="Water droplets texture" class="zoom-img zoom-img-embed" loading="eager" />
+              </div>
+            </div>
+          </div>
+
+          <!-- World 2: WATER DROPLETS (Parent) with camouflaged embedded MOON (Child) -->
+          <div class="zoom-world zoom-world-2" data-world="2" id="zoomWorld2">
+            <div class="zoom-base-layer">
+              <img src="assets/home/zoom/03-water.jpg" alt="Water droplets texture" class="zoom-img zoom-img-base" loading="eager" />
+            </div>
+            <div class="zoom-embed-frame" style="left: 55%; top: 34%; width: 4.5%; height: 4.5%;">
+              <div class="zoom-embed-mask">
+                <img src="assets/home/zoom/04-moon.jpg" alt="Moon" class="zoom-img zoom-img-embed" loading="eager" />
+              </div>
+            </div>
+          </div>
+
+          <!-- World 3: MOON (Parent) dissolving into Dark Soil-Brown #281309 background with Hero Statement -->
+          <div class="zoom-world zoom-world-3" data-world="3" id="zoomWorld3">
+            <div class="zoom-base-layer">
+              <img src="assets/home/zoom/04-moon.jpg" alt="Moon" class="zoom-img zoom-img-base" loading="eager" />
+            </div>
+          </div>
         </div>
 
-        <!-- Blob 2: Upper-Center (Moon) -->
-        <div class="hero-photo-blob blob-shape-2 photo-pos-upper-center" id="blob-02" data-photo="2">
-          <img src="assets/home/home-image-04.jpg" alt="Moon" loading="eager" style="object-position: center;" />
+        <!-- Hidden Compatibility Slot Harness for Legacy Setters -->
+        <div style="display:none;" aria-hidden="true">
+          <div class="home-image-slot hero-photo-blob" id="blob-water"></div>
+          <div class="home-image-slot hero-photo-blob" id="blob-moon"></div>
+          <div class="home-image-slot hero-photo-blob" id="blob-wave"></div>
+          <div class="home-image-slot hero-photo-blob" id="blob-food"></div>
+          <div class="home-image-slot hero-photo-blob" id="blob-leopard"></div>
+          <div class="home-image-slot hero-photo-blob" id="blob-arch"></div>
+          <div class="home-image-slot hero-photo-blob" id="blob-fruit"></div>
+          <div class="home-image-slot hero-photo-blob" id="blob-stairs"></div>
+          <div class="home-image-slot hero-photo-blob" id="blob-ant"></div>
+          <div class="home-image-slot hero-photo-blob" id="blob-wildlife"></div>
         </div>
-
-        <!-- Blob 3: Upper-Right (Architectural Archway) -->
-        <div class="hero-photo-blob blob-shape-3 photo-pos-upper-right" id="blob-03" data-photo="3">
-          <img src="assets/home/home-image-10.jpg" alt="Architectural archway" loading="eager" style="object-position: center 40%;" />
-        </div>
-
-        <!-- Blob 4: Middle-Left (Leopard) -->
-        <div class="hero-photo-blob blob-shape-4 photo-pos-mid-left" id="blob-04" data-photo="4">
-          <img src="assets/home/home-image-12.jpg" alt="Leopard" loading="eager" style="object-position: center 40%;" />
-        </div>
-
-        <!-- Blob 5: Middle-Right (Live Music / Concert) -->
-        <div class="hero-photo-blob blob-shape-5 photo-pos-mid-right" id="blob-05" data-photo="5">
-          <img src="assets/home/home-image-03.jpg" alt="Live music concert" loading="eager" style="object-position: 70% center;" />
-        </div>
-
-        <!-- Blob 6: Lower-Left (Traditional Food) -->
-        <div class="hero-photo-blob blob-shape-6 photo-pos-lower-left" id="blob-06" data-photo="6">
-          <img src="assets/home/home-image-06.jpg" alt="Traditional food photograph" loading="eager" style="object-position: center 30%;" />
-        </div>
-
-        <!-- Blob 7: Lower-Center (Water Droplets / Macro) -->
-        <div class="hero-photo-blob blob-shape-7 photo-pos-lower-center" id="blob-07" data-photo="7">
-          <img src="assets/home/home-image-11.jpg" alt="Water droplets macro texture" loading="eager" style="object-position: center;" />
-        </div>
-
-        <!-- Blob 8: Lower-Right (Fruit Still Life) -->
-        <div class="hero-photo-blob blob-shape-8 photo-pos-lower-right" id="blob-08" data-photo="8">
-          <img src="assets/home/home-image-13.jpg" alt="Fruit still life" loading="eager" style="object-position: center 55%;" />
-        </div>      </div>
+      </div>
 
       <!-- Scroll Indicator (Fades out early as visitor scrolls) -->
-      <a href="#sections-stage" class="home-scroll" id="homeScrollIndicator" aria-label="Scroll down">
+      <a href="javascript:void(0)" class="home-scroll" id="homeScrollIndicator" aria-label="Scroll down">
         <span>SCROLL</span>
         <span class="home-scroll-arrow" aria-hidden="true">↓</span>
       </a>
@@ -1252,50 +1223,110 @@
     const heroStatementEl = document.getElementById('heroStatement');
     const mirrorStage = document.getElementById('fisheyeMirrorStage');
 
-    // Create live optical mirror of the home scene and sections stage for true fisheye distortion
-    const homeEl = document.getElementById('home');
+    const scrollTrack = document.getElementById('heroScrollTrack');
     const sectionsEl = document.getElementById('sections-stage');
-    let liveSectionItems = [];
+    const homeEl = document.getElementById('home');
+    const homeHeader = document.getElementById('homeHeader');
+    const heroAnchorEl = document.getElementById('heroStatement');
+    const scrollIndicatorEl = document.getElementById('homeScrollIndicator');
+
+    let mirrorRoot = null;
+    let mirrorWorldEls = [];
+    let mirrorBaseLayerEls = [];
+    let mirrorEmbedMaskEls = [];
+    let mirrorHeroAnchorEl = null;
+    let mirrorScrollIndicatorEl = null;
     let mirrorSectionItems = [];
-    if (mirrorStage) {
-      if (homeEl) {
-        const clone = homeEl.cloneNode(true);
-        clone.id = 'homeLensMirror';
-        clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-        mirrorStage.appendChild(clone);
+    let liveSectionItems = [];
+    let mirrorSlots = [];
+    let mirrorHero = null;
+
+    function populateMirrorStage() {
+      if (!mirrorStage) return;
+      mirrorStage.innerHTML = '';
+
+      mirrorRoot = document.createElement('div');
+      mirrorRoot.className = 'fisheye-mirror-page-root';
+      mirrorRoot.id = 'siteSceneMirror';
+
+      if (scrollTrack) {
+        const cloneTrack = scrollTrack.cloneNode(true);
+        cloneTrack.querySelectorAll('[id]').forEach((el) => {
+          el.setAttribute('data-lens-id', el.id);
+          el.removeAttribute('id');
+        });
+        if (cloneTrack.id) {
+          cloneTrack.setAttribute('data-lens-id', cloneTrack.id);
+          cloneTrack.removeAttribute('id');
+        }
+        mirrorRoot.appendChild(cloneTrack);
       }
+
       if (sectionsEl) {
         const cloneSections = sectionsEl.cloneNode(true);
-        cloneSections.id = 'sectionsLensMirror';
-        cloneSections.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-        mirrorStage.appendChild(cloneSections);
-
-        liveSectionItems = Array.from(document.querySelectorAll('#sections-stage .section-item'));
-        mirrorSectionItems = Array.from(cloneSections.querySelectorAll('.section-item'));
-        liveSectionItems.forEach((item, idx) => {
-          item.addEventListener('mouseenter', () => {
-            if (mirrorSectionItems[idx]) mirrorSectionItems[idx].classList.add('is-hovered');
-          });
-          item.addEventListener('mouseleave', () => {
-            if (mirrorSectionItems[idx]) mirrorSectionItems[idx].classList.remove('is-hovered');
-          });
+        cloneSections.querySelectorAll('[id]').forEach((el) => {
+          el.setAttribute('data-lens-id', el.id);
+          el.removeAttribute('id');
         });
-
-        const liveContactLinks = Array.from(sectionsEl.querySelectorAll('.contact-channel-link'));
-        const mirrorContactLinks = Array.from(cloneSections.querySelectorAll('.contact-channel-link'));
-        liveContactLinks.forEach((link, idx) => {
-          link.addEventListener('mouseenter', () => {
-            if (mirrorContactLinks[idx]) mirrorContactLinks[idx].classList.add('is-hovered');
-          });
-          link.addEventListener('mouseleave', () => {
-            if (mirrorContactLinks[idx]) mirrorContactLinks[idx].classList.remove('is-hovered');
-          });
-        });
+        if (cloneSections.id) {
+          cloneSections.setAttribute('data-lens-id', cloneSections.id);
+          cloneSections.removeAttribute('id');
+        }
+        mirrorRoot.appendChild(cloneSections);
       }
+
+      mirrorStage.appendChild(mirrorRoot);
+
+      // Cache mirror element references
+      mirrorWorldEls = ZOOM_STAGES.map((s, idx) => {
+        return mirrorRoot.querySelector(`.zoom-world[data-world="${idx}"]`);
+      });
+      mirrorBaseLayerEls = mirrorWorldEls.map((w) => {
+        return w ? w.querySelector('.zoom-base-layer') : null;
+      });
+      mirrorEmbedMaskEls = mirrorWorldEls.map((w) => {
+        return w ? w.querySelector('.zoom-embed-mask') : null;
+      });
+      mirrorHeroAnchorEl = mirrorRoot.querySelector('.hero-central-anchor');
+      mirrorScrollIndicatorEl = mirrorRoot.querySelector('.home-scroll');
+      mirrorSlots = Array.from(mirrorRoot.querySelectorAll('.home-image-slot'));
+      mirrorHero = mirrorHeroAnchorEl;
+
+      liveSectionItems = Array.from(document.querySelectorAll('#sections-stage .section-item'));
+      mirrorSectionItems = Array.from(mirrorRoot.querySelectorAll('.section-item'));
+
+      liveSectionItems.forEach((item, idx) => {
+        item.addEventListener('mouseenter', () => {
+          if (mirrorSectionItems[idx]) mirrorSectionItems[idx].classList.add('is-hovered');
+        });
+        item.addEventListener('mouseleave', () => {
+          if (mirrorSectionItems[idx]) mirrorSectionItems[idx].classList.remove('is-hovered');
+        });
+      });
+
+      const liveContactLinks = Array.from(sectionsEl ? sectionsEl.querySelectorAll('.contact-channel-link') : []);
+      const mirrorContactLinks = Array.from(mirrorRoot.querySelectorAll('.contact-channel-link'));
+      liveContactLinks.forEach((link, idx) => {
+        link.addEventListener('mouseenter', () => {
+          if (mirrorContactLinks[idx]) mirrorContactLinks[idx].classList.add('is-hovered');
+        });
+        link.addEventListener('mouseleave', () => {
+          if (mirrorContactLinks[idx]) mirrorContactLinks[idx].classList.remove('is-hovered');
+        });
+      });
     }
 
-    const mirrorSlots = mirrorStage ? Array.from(mirrorStage.querySelectorAll('.home-image-slot')) : [];
-    const mirrorHero = mirrorStage ? mirrorStage.querySelector('.home-hero-statement') : null;
+    // Keep header metric synchronized with --header-height
+    function updateHeaderMetrics() {
+      if (homeHeader) {
+        const h = homeHeader.offsetHeight;
+        if (h > 0) {
+          document.documentElement.style.setProperty('--header-height', `${h}px`);
+        }
+      }
+    }
+    window.addEventListener('resize', updateHeaderMetrics);
+    updateHeaderMetrics();
 
     const targetMouse = { x: 0, y: 0 };
     const currentMouse = { x: 0, y: 0 };
@@ -1310,209 +1341,721 @@
     }, { passive: true });
 
     /* =========================================================
-       SCROLL-DRIVEN INDEPENDENT PHOTOGRAPH MOVEMENT ENGINE
+       CINEMATIC PHOTO-IN-PHOTO ZOOM-IN LANDING PAGE ENGINE
+       Sequence: WAVE -> ANT -> WATER DROPLETS -> MOON -> HERO STATEMENT
+       1. Four discrete photograph states: Wave, Ant, Water, Moon
+       2. Scroll 1: Wave -> Ant
+       3. Scroll 2: Ant -> Water droplets
+       4. Scroll 3: Water droplets -> Moon
+       5. Scroll 4: Moon -> Hero statement
+       6. Hero statement holds for 3 seconds before revealing scroll indicator
+       7. Scroll 5: Downward scroll transitions to Let's Connect (unlocked scrolling)
+       8. Scrolling back to top (Y <= 5, UP) deterministically resets to State 0 (Wave)
+       9. Real-time synchronization with true optical fisheye lens
        ========================================================= */
-    const PHOTO_TRAJECTORIES = [
-      // 1. Upper Left (Ocean Wave): moves outward towards upper-left, decreases in size
+    const ZOOM_STAGES = [
       {
-        id: 'blob-01',
-        startProgress: 0.00,
-        endProgress: 0.70,
-        moveX: -260,
-        moveY: 6,
-        scaleStart: 1.0,
-        scaleEnd: 0.92,
-        fadeStart: 0.12,
-        fadeEnd: 0.38
+        worldId: 'zoomWorld0',
+        targetX: 0.640,
+        targetY: 0.528,
+        embedScale: 0.055
       },
-      // 2. Upper Center (Moon): drifts gradually downward/left, fades out completely before header
       {
-        id: 'blob-02',
-        baseTransform: 'translateX(-50%)',
-        startProgress: 0.02,
-        endProgress: 0.65,
-        moveX: -25,
-        moveY: 6,
-        scaleStart: 1.0,
-        scaleEnd: 0.94,
-        fadeStart: 0.08,
-        fadeEnd: 0.30
+        worldId: 'zoomWorld1',
+        targetX: 0.395,
+        targetY: 0.628,
+        embedScale: 0.050
       },
-      // 3. Upper Right (Archway): moves towards upper-right, slightly increases in size
       {
-        id: 'blob-03',
-        startProgress: 0.01,
-        endProgress: 0.70,
-        moveX: 260,
-        moveY: 6,
-        scaleStart: 1.0,
-        scaleEnd: 1.06,
-        fadeStart: 0.12,
-        fadeEnd: 0.38
+        worldId: 'zoomWorld2',
+        targetX: 0.550,
+        targetY: 0.340,
+        embedScale: 0.045
       },
-      // 4. Middle Left (Leopard): moves towards left edge, slightly upwards, away from headline
       {
-        id: 'blob-04',
-        baseTransform: 'translateY(-50%)',
-        startProgress: 0.02,
-        endProgress: 0.85,
-        moveX: -300,
-        moveY: -20,
-        scaleStart: 1.0,
-        scaleMid: 1.04,
-        scaleEnd: 0.95,
-        fadeStart: 0.40,
-        fadeEnd: 0.75
-      },
-      // 5. Middle Right (Concert): moves towards right edge, slightly downwards, different speed
-      {
-        id: 'blob-05',
-        baseTransform: 'translateY(-50%)',
-        startProgress: 0.04,
-        endProgress: 0.85,
-        moveX: 300,
-        moveY: 25,
-        scaleStart: 1.0,
-        scaleEnd: 0.94,
-        fadeStart: 0.40,
-        fadeEnd: 0.75
-      },
-      // 6. Lower Left (Food): moves diagonally towards lower-left, slightly decreases in size
-      {
-        id: 'blob-06',
-        startProgress: 0.02,
-        endProgress: 0.86,
-        moveX: -240,
-        moveY: 180,
-        scaleStart: 1.0,
-        scaleEnd: 0.92,
-        fadeStart: 0.35,
-        fadeEnd: 0.75
-      },
-      // 7. Lower Center (Water Droplets): moves gradually downwards with subtle drift to right
-      {
-        id: 'blob-07',
-        baseTransform: 'translateX(-50%)',
-        startProgress: 0.05,
-        endProgress: 0.84,
-        moveX: 35,
-        moveY: 200,
-        scaleStart: 1.0,
-        scaleEnd: 1.04,
-        fadeStart: 0.35,
-        fadeEnd: 0.72
-      },
-      // 8. Lower Right (Fruit Still Life): moves diagonally towards lower-right, increases then moves out
-      {
-        id: 'blob-08',
-        startProgress: 0.01,
-        endProgress: 0.88,
-        moveX: 240,
-        moveY: 190,
-        scaleStart: 1.0,
-        scaleMid: 1.06,
-        scaleEnd: 0.95,
-        fadeStart: 0.38,
-        fadeEnd: 0.78
+        worldId: 'zoomWorld3',
+        targetX: 0.500,
+        targetY: 0.500,
+        embedScale: 0.250
       }
     ];
 
-    const scrollTrack = document.getElementById('heroScrollTrack');
-    const heroAnchorEl = document.getElementById('heroStatement');
-    const scrollIndicatorEl = document.getElementById('homeScrollIndicator');
+    // Preload all 4 full-resolution photographs
+    const ZOOM_IMAGE_SOURCES = [
+      'assets/home/zoom/01-wave.jpg',
+      'assets/home/zoom/02-ant.jpg',
+      'assets/home/zoom/03-water.jpg',
+      'assets/home/zoom/04-moon.jpg'
+    ];
+    ZOOM_IMAGE_SOURCES.forEach(src => {
+      const preload = new Image();
+      preload.src = src;
+    });
+
     const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Cache photo element references
-    const photoElements = PHOTO_TRAJECTORIES.map(t => ({
-      ...t,
-      el: document.getElementById(t.id)
-    }));
+    // Cache world elements and mask containers
+    const worldEls = ZOOM_STAGES.map(s => document.getElementById(s.worldId));
+    const baseLayerEls = ZOOM_STAGES.map(s => {
+      const w = document.getElementById(s.worldId);
+      return w ? w.querySelector('.zoom-base-layer') : null;
+    });
+    const embedMaskEls = ZOOM_STAGES.map(s => {
+      const w = document.getElementById(s.worldId);
+      return w ? w.querySelector('.zoom-embed-mask') : null;
+    });
 
-    function updateHeroScrollAnimation() {
-      if (isReducedMotion || !scrollTrack) return;
+    // Populate unified mirror stage now that ZOOM_STAGES and DOM elements are cached
+    populateMirrorStage();
 
-      const trackRect = scrollTrack.getBoundingClientRect();
-      const maxScroll = scrollTrack.offsetHeight - window.innerHeight;
-      if (maxScroll <= 0) return;
+    let currentState = 0; // Discrete state: 0..4 (0: Wave, 1: Ant, 2: Water, 3: Moon, 4: Hero)
+    let currentP = 0.0;    // Continuous animated progress: 0.0..4.0
+    let isTransitioning = false;
+    let isCooldown = false;
+    let cooldownTimer = null;
+    let animFrameId = null;
+    let scrollIndicatorTimer = null;
+    let isScrollIndicatorVisibleAtHero = false;
 
-      const currentScroll = -trackRect.top;
-      const progress = Math.max(0, Math.min(1, currentScroll / maxScroll));
+    // Bidirectional transition tracking
+    const TRANSITION_STATE = {
+      IDLE: 'IDLE',
+      FORWARD: 'FORWARD',
+      REVERSE: 'REVERSE'
+    };
+    let transitionMode = TRANSITION_STATE.IDLE;
+    let transitionTargetState = 0;
+    let transitionStartP = 0.0;
+    let transitionEndP = 0.0;
+    let transitionStartTime = 0;
+    let transitionDuration = 1150; // ms
+    let cooldownUntil = 0;
+    let lastCompletedDirection = 0; // +1 forward, -1 reverse
 
-      // 1. Update each photograph along its independent trajectory
-      photoElements.forEach(item => {
-        if (!item.el) return;
+    function easeInOutCubic(x) {
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    }
 
-        // Local progress clamped [0, 1]
-        let localProgress = 0;
-        if (progress > item.startProgress) {
-          localProgress = Math.min(1, (progress - item.startProgress) / (item.endProgress - item.startProgress));
-        }
-
-        // Smooth cubic Hermite interpolation
-        const ease = localProgress * localProgress * (3 - 2 * localProgress);
-
-        const currentX = item.moveX * ease;
-        const currentY = item.moveY * ease;
-
-        // Scale interpolation (handling optional mid-scale)
-        let currentScale = item.scaleStart;
-        if (item.scaleMid) {
-          if (localProgress <= 0.5) {
-            const p = localProgress / 0.5;
-            currentScale = item.scaleStart + (item.scaleMid - item.scaleStart) * p;
-          } else {
-            const p = (localProgress - 0.5) / 0.5;
-            currentScale = item.scaleMid + (item.scaleEnd - item.scaleMid) * p;
+    function syncMirrorWorld(worldIdx, transformStr, maskVal, opacityVal, filterVal, baseOpacityVal) {
+      const mWorld = mirrorWorldEls[worldIdx];
+      if (mWorld) {
+        mWorld.style.transform = transformStr;
+        mWorld.style.opacity = opacityVal;
+        mWorld.style.visibility = parseFloat(opacityVal) > 0 ? 'visible' : 'hidden';
+        const mMask = mirrorEmbedMaskEls[worldIdx];
+        if (mMask) {
+          if (maskVal) {
+            mMask.style.maskImage = maskVal;
+            mMask.style.webkitMaskImage = maskVal;
           }
-        } else {
-          currentScale = item.scaleStart + (item.scaleEnd - item.scaleStart) * ease;
+          if (filterVal !== undefined && filterVal !== null) {
+            mMask.style.filter = filterVal;
+          }
         }
-
-        // Opacity interpolation (smooth fade-out towards end of travel)
-        let currentOpacity = 1.0;
-        if (progress >= item.fadeStart) {
-          const fadeRange = item.fadeEnd - item.fadeStart;
-          const fadeProgress = Math.min(1, (progress - item.fadeStart) / fadeRange);
-          currentOpacity = Math.max(0, 1.0 - fadeProgress);
+        if (baseOpacityVal !== undefined && mirrorBaseLayerEls && mirrorBaseLayerEls[worldIdx]) {
+          mirrorBaseLayerEls[worldIdx].style.opacity = baseOpacityVal;
+          mirrorBaseLayerEls[worldIdx].style.visibility = parseFloat(baseOpacityVal) > 0 ? 'visible' : 'hidden';
         }
-
-        const base = item.baseTransform ? `${item.baseTransform} ` : '';
-        item.el.style.transform = `${base}translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) scale(${currentScale.toFixed(3)})`;
-        item.el.style.opacity = currentOpacity.toFixed(3);
-      });
-
-      // 2. Headline & Tagline: COMPLETELY STATIONARY throughout the entire photo animation
-      // (Never animated, never moved, never faded out separately)
-      if (heroAnchorEl) {
-        heroAnchorEl.style.opacity = '1';
-        heroAnchorEl.style.transform = 'translate(-50%, -50%)';
-      }
-
-      // 3. Scroll indicator fades out early as user begins deliberate scrolling (0%-25%)
-      if (scrollIndicatorEl) {
-        const indOpacity = Math.max(0, 1.0 - (progress / 0.22));
-        scrollIndicatorEl.style.opacity = indOpacity.toFixed(3);
-        scrollIndicatorEl.style.transform = `translateX(-50%) translateY(${(progress * 15).toFixed(1)}px)`;
       }
     }
 
-    let isScrollTicking = false;
-    window.addEventListener('scroll', () => {
-      if (!isScrollTicking) {
-        requestAnimationFrame(() => {
-          updateHeroScrollAnimation();
-          isScrollTicking = false;
+    function syncMirrorHero(opacityVal, scaleVal) {
+      if (mirrorHeroAnchorEl) {
+        mirrorHeroAnchorEl.style.opacity = opacityVal;
+        mirrorHeroAnchorEl.style.transform = `translate(-50%, -50%) scale(${scaleVal})`;
+      }
+    }
+
+    function syncMirrorScrollIndicator(opacityVal, transformVal) {
+      if (mirrorScrollIndicatorEl) {
+        mirrorScrollIndicatorEl.style.opacity = opacityVal;
+        mirrorScrollIndicatorEl.style.transform = transformVal;
+      }
+    }
+
+    function startScrollIndicatorTimer() {
+      cancelScrollIndicatorTimer();
+      isScrollIndicatorVisibleAtHero = false;
+      if (scrollIndicatorEl) {
+        scrollIndicatorEl.style.opacity = '0';
+        scrollIndicatorEl.style.pointerEvents = 'none';
+      }
+      syncMirrorScrollIndicator('0', 'translateX(-50%) translateY(0px)');
+
+      scrollIndicatorTimer = setTimeout(() => {
+        isScrollIndicatorVisibleAtHero = true;
+        if (currentState === 4 && scrollIndicatorEl) {
+          scrollIndicatorEl.style.opacity = '1';
+          scrollIndicatorEl.style.pointerEvents = 'auto';
+          scrollIndicatorEl.style.transform = 'translateX(-50%) translateY(0px)';
+          syncMirrorScrollIndicator('1', 'translateX(-50%) translateY(0px)');
+        }
+      }, 3000);
+    }
+
+    function cancelScrollIndicatorTimer() {
+      if (scrollIndicatorTimer !== null) {
+        clearTimeout(scrollIndicatorTimer);
+        scrollIndicatorTimer = null;
+      }
+      isScrollIndicatorVisibleAtHero = false;
+    }
+
+    function renderZoomFrame(P) {
+      const clampedP = Math.min(4.0, Math.max(0.0, P));
+      const vp = document.getElementById('zoomCinemaViewport');
+      const W = vp && vp.offsetWidth > 0 ? vp.offsetWidth : window.innerWidth;
+      const H = vp && vp.offsetHeight > 0 ? vp.offsetHeight : window.innerHeight;
+
+      const stageIdx = Math.min(3, Math.floor(clampedP));
+      const t = clampedP - stageIdx;
+
+      worldEls.forEach((worldEl, idx) => {
+        if (!worldEl) return;
+        const cfg = ZOOM_STAGES[idx];
+
+        if (idx === stageIdx && stageIdx < 3) {
+          // World idx is actively being zoomed into
+          worldEl.classList.add('is-active');
+          worldEl.style.zIndex = '5';
+
+          // Base layer remains 100% visible throughout entire zoom trajectory for true photographic continuity
+          if (baseLayerEls[idx]) {
+            baseLayerEls[idx].style.opacity = '1';
+            baseLayerEls[idx].style.visibility = 'visible';
+          }
+
+          // Camera zoom math: physical exponential travel directly into the embedded photograph
+          const S_max = 1.0 / cfg.embedScale;
+          const S = Math.pow(S_max, t);
+          // The screen coordinates of the embed center smoothly track from its natural position (targetX, targetY) to the screen center (0.5, 0.5)
+          const targetScreenX = (cfg.targetX + t * (0.5 - cfg.targetX)) * W;
+          const targetScreenY = (cfg.targetY + t * (0.5 - cfg.targetY)) * H;
+          const tx = targetScreenX - S * (cfg.targetX * W);
+          const ty = targetScreenY - S * (cfg.targetY * H);
+
+          const transformVal = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${S.toFixed(4)})`;
+          worldEl.style.transform = transformVal;
+
+          let maskVal = null;
+          let filterVal = null;
+          if (embedMaskEls[idx]) {
+            // Feathered mask expands outward to full coverage by completion
+            const inner = Math.min(100, 45 + t * 65);
+            const outer = Math.min(100, 80 + t * 25);
+            maskVal = `radial-gradient(ellipse at center, rgba(0,0,0,1) ${inner.toFixed(1)}%, rgba(0,0,0,0) ${outer.toFixed(1)}%)`;
+            embedMaskEls[idx].style.maskImage = maskVal;
+            embedMaskEls[idx].style.webkitMaskImage = maskVal;
+
+            // Camouflage filter dynamically interpolates to neutral tone as child expands
+            const filterT = Math.max(0, Math.min(1, (t - 0.20) / 0.55));
+            if (idx === 0) {
+              const b = 0.92 + 0.08 * filterT;
+              const c = 1.08 - 0.08 * filterT;
+              const s = 0.85 + 0.15 * filterT;
+              filterVal = `brightness(${b.toFixed(3)}) contrast(${c.toFixed(3)}) saturate(${s.toFixed(3)})`;
+            } else if (idx === 1) {
+              const b = 0.92 + 0.08 * filterT;
+              const c = 1.10 - 0.10 * filterT;
+              const s = 0.90 + 0.10 * filterT;
+              filterVal = `brightness(${b.toFixed(3)}) contrast(${c.toFixed(3)}) saturate(${s.toFixed(3)})`;
+            } else if (idx === 2) {
+              const b = 0.96 + 0.04 * filterT;
+              const c = 1.10 - 0.10 * filterT;
+              filterVal = `brightness(${b.toFixed(3)}) contrast(${c.toFixed(3)})`;
+            }
+            if (filterVal) {
+              embedMaskEls[idx].style.filter = filterVal;
+            }
+          }
+
+          // Subpixel boundary handoff at t in [0.95, 1.0] to perfectly transfer to next world
+          const worldOpacity = t > 0.95 ? Math.max(0.0, (1.0 - t) / 0.05) : 1.0;
+          worldEl.style.opacity = worldOpacity.toFixed(3);
+          worldEl.style.visibility = worldOpacity > 0 ? 'visible' : 'hidden';
+
+          syncMirrorWorld(idx, transformVal, maskVal, worldOpacity.toFixed(3), filterVal, '1');
+
+        } else if (idx === stageIdx + 1 && stageIdx < 3 && t >= 0.90) {
+          // Child world pre-warms underneath at scale(1) only at the very boundary
+          worldEl.classList.add('is-active');
+          worldEl.style.zIndex = '3';
+          worldEl.style.opacity = '1';
+          worldEl.style.visibility = 'visible';
+          if (baseLayerEls[idx]) {
+            baseLayerEls[idx].style.opacity = '1';
+            baseLayerEls[idx].style.visibility = 'visible';
+          }
+          const transformVal = 'translate3d(0, 0, 0) scale(1)';
+          worldEl.style.transform = transformVal;
+          syncMirrorWorld(idx, transformVal, null, '1', null, '1');
+
+        } else if (idx === 3 && stageIdx === 3) {
+          // Stage 3 -> 4: Moon dissolving into soil-brown #281309 background
+          worldEl.classList.add('is-active');
+          worldEl.style.zIndex = '5';
+          const worldOpacity = Math.max(0.0, 1.0 - t).toFixed(3);
+          const moonScale = (1.0 + 0.05 * t).toFixed(4);
+          const transformVal = `translate3d(0, 0, 0) scale(${moonScale})`;
+          worldEl.style.transform = transformVal;
+          worldEl.style.opacity = worldOpacity;
+          worldEl.style.visibility = parseFloat(worldOpacity) > 0 ? 'visible' : 'hidden';
+          if (baseLayerEls[3]) {
+            baseLayerEls[3].style.opacity = worldOpacity;
+            baseLayerEls[3].style.visibility = parseFloat(worldOpacity) > 0 ? 'visible' : 'hidden';
+          }
+          syncMirrorWorld(3, transformVal, null, worldOpacity, null, worldOpacity);
+
+        } else {
+          // Inactive world
+          worldEl.classList.remove('is-active');
+          worldEl.style.opacity = '0';
+          worldEl.style.visibility = 'hidden';
+          worldEl.style.zIndex = '1';
+          worldEl.style.transform = 'translate3d(0, 0, 0) scale(1)';
+          if (baseLayerEls[idx]) {
+            baseLayerEls[idx].style.opacity = '1';
+            baseLayerEls[idx].style.visibility = 'visible';
+          }
+          syncMirrorWorld(idx, 'translate3d(0, 0, 0) scale(1)', null, '0', null, '1');
+        }
+      });
+
+      // Hero Statement visibility
+      if (clampedP >= 3.0) {
+        const heroT = clampedP - 3.0; // 0..1
+        const heroOpacity = Math.min(1.0, heroT).toFixed(3);
+        const heroScale = (0.97 + 0.03 * heroT).toFixed(3);
+        if (heroAnchorEl) {
+          heroAnchorEl.style.opacity = heroOpacity;
+          heroAnchorEl.style.transform = `translate(-50%, -50%) scale(${heroScale})`;
+          if (parseFloat(heroOpacity) > 0.05) {
+            heroAnchorEl.classList.add('is-visible');
+          } else {
+            heroAnchorEl.classList.remove('is-visible');
+          }
+        }
+        syncMirrorHero(heroOpacity, heroScale);
+      } else {
+        if (heroAnchorEl) {
+          heroAnchorEl.style.opacity = '0';
+          heroAnchorEl.classList.remove('is-visible');
+        }
+        syncMirrorHero('0', '0.97');
+      }
+
+      // Scroll Indicator
+      if (scrollIndicatorEl) {
+        if (clampedP <= 0.5) {
+          const indOpacity = Math.max(0, 1.0 - clampedP / 0.5);
+          const transformVal = `translateX(-50%) translateY(${(clampedP * 10).toFixed(1)}px)`;
+          scrollIndicatorEl.style.opacity = indOpacity.toFixed(3);
+          scrollIndicatorEl.style.transform = transformVal;
+          scrollIndicatorEl.style.pointerEvents = indOpacity > 0.05 ? 'auto' : 'none';
+          syncMirrorScrollIndicator(indOpacity.toFixed(3), transformVal);
+        } else if (clampedP >= 4.0 && isScrollIndicatorVisibleAtHero) {
+          scrollIndicatorEl.style.opacity = '1';
+          scrollIndicatorEl.style.transform = 'translateX(-50%) translateY(0px)';
+          scrollIndicatorEl.style.pointerEvents = 'auto';
+          syncMirrorScrollIndicator('1', 'translateX(-50%) translateY(0px)');
+        } else {
+          scrollIndicatorEl.style.opacity = '0';
+          scrollIndicatorEl.style.transform = 'translateX(-50%) translateY(10px)';
+          scrollIndicatorEl.style.pointerEvents = 'none';
+          syncMirrorScrollIndicator('0', 'translateX(-50%) translateY(10px)');
+        }
+      }
+
+      // Compatibility slot harness
+      imageSlots.forEach((slot, idx) => {
+        const transformVal = `translate3d(0px, 0px, 0) scale(1)`;
+        slot.style.transform = transformVal;
+        if (mirrorSlots && mirrorSlots[idx]) {
+          mirrorSlots[idx].style.transform = transformVal;
+        }
+      });
+    }
+
+    let isLandingActive = true;
+    let isTransitioningToSections = false;
+    let hasReachedSections = false;
+
+    function lockPageScroll() {
+      isLandingActive = true;
+      isTransitioningToSections = false;
+      document.documentElement.classList.add('is-hero-pinned');
+      document.body.classList.add('is-hero-pinned');
+      window.scrollTo(0, 0);
+    }
+
+    function unlockPageScroll() {
+      isLandingActive = false;
+      document.documentElement.classList.remove('is-hero-pinned');
+      document.body.classList.remove('is-hero-pinned');
+    }
+
+    function transitionToSectionsStage() {
+      cancelScrollIndicatorTimer();
+      isTransitioningToSections = true;
+      unlockPageScroll();
+      if (sectionsEl) {
+        sectionsEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function stepTransition(now) {
+      const elapsed = now - transitionStartTime;
+      const progress = Math.min(1.0, elapsed / transitionDuration);
+      const eased = easeInOutCubic(progress);
+      currentP = transitionStartP + (transitionEndP - transitionStartP) * eased;
+      renderZoomFrame(currentP);
+
+      if (progress < 1.0) {
+        animFrameId = requestAnimationFrame(stepTransition);
+      } else {
+        currentP = transitionEndP;
+        currentState = transitionTargetState;
+        renderZoomFrame(currentP);
+        lastCompletedDirection = transitionMode === TRANSITION_STATE.FORWARD ? 1 : -1;
+        transitionMode = TRANSITION_STATE.IDLE;
+        isTransitioning = false;
+        isCooldown = true;
+        cooldownUntil = performance.now() + 180;
+        wheelAccumulator = 0;
+        midTransitionReversalAccumulator = 0;
+        clearTimeout(cooldownTimer);
+        cooldownTimer = setTimeout(() => {
+          isCooldown = false;
+        }, 180);
+
+        if (currentState === 4) {
+          startScrollIndicatorTimer();
+        }
+      }
+    }
+
+    function startTransition(targetState) {
+      if (targetState === currentState || targetState < 0 || targetState > 4) return;
+      cancelScrollIndicatorTimer();
+      cancelAnimationFrame(animFrameId);
+
+      isTransitioning = true;
+      isCooldown = false;
+      transitionMode = targetState > currentState ? TRANSITION_STATE.FORWARD : TRANSITION_STATE.REVERSE;
+      transitionTargetState = targetState;
+      transitionStartP = currentP;
+      transitionEndP = targetState;
+      const dist = Math.abs(transitionEndP - transitionStartP);
+      transitionDuration = Math.max(350, 1150 * dist);
+      transitionStartTime = performance.now();
+
+      animFrameId = requestAnimationFrame(stepTransition);
+    }
+
+    function reverseCurrentTransition() {
+      if (!isTransitioning) return;
+      cancelScrollIndicatorTimer();
+      cancelAnimationFrame(animFrameId);
+
+      if (transitionMode === TRANSITION_STATE.FORWARD) {
+        // Was heading forward, reverse back towards origin state
+        transitionMode = TRANSITION_STATE.REVERSE;
+        transitionTargetState = Math.max(0, Math.floor(currentP));
+      } else {
+        // Was heading in reverse, turn back towards higher state
+        transitionMode = TRANSITION_STATE.FORWARD;
+        transitionTargetState = Math.min(4, Math.ceil(currentP));
+      }
+
+      transitionStartP = currentP;
+      transitionEndP = transitionTargetState;
+      const dist = Math.abs(transitionEndP - transitionStartP);
+      transitionDuration = Math.max(300, 1150 * dist);
+      transitionStartTime = performance.now();
+
+      animFrameId = requestAnimationFrame(stepTransition);
+    }
+
+    function goToState(targetState) {
+      startTransition(targetState);
+    }
+
+    // Deterministic reset: restores initial starting state (WAVE)
+    function resetHeroToInitialComposition() {
+      cancelScrollIndicatorTimer();
+      cancelAnimationFrame(animFrameId);
+      isTransitioning = false;
+      isCooldown = false;
+      transitionMode = TRANSITION_STATE.IDLE;
+      wheelAccumulator = 0;
+      midTransitionReversalAccumulator = 0;
+      lastCompletedDirection = 0;
+      currentState = 0;
+      currentP = 0.0;
+      renderZoomFrame(0.0);
+    }
+
+    let wheelAccumulator = 0;
+    let wheelResetTimer = null;
+    let midTransitionReversalAccumulator = 0;
+    const WHEEL_TRIGGER_THRESHOLD = 12; // 12px normalized threshold for responsive, reliable gestures
+
+    function handleNavigationWheel(e) {
+      const now = performance.now();
+
+      if (!isLandingActive) {
+        // If user is browsing sections and scrolls all the way back to top:
+        if (window.scrollY <= 5 && e.deltaY < -12 && !isTransitioningToSections) {
+          e.preventDefault();
+          hasReachedSections = false;
+          lockPageScroll();
+          resetHeroToInitialComposition();
+        }
+        return;
+      }
+
+      // ALWAYS prevent default while landing page is pinned!
+      e.preventDefault();
+
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) { // DOM_DELTA_LINE
+        dy *= 33;
+      } else if (e.deltaMode === 2) { // DOM_DELTA_PAGE
+        dy *= window.innerHeight;
+      }
+
+      // If mid-transition: handle dynamic mid-flight reversal with small accumulator
+      if (isTransitioning) {
+        if (transitionMode === TRANSITION_STATE.FORWARD && dy < 0) {
+          midTransitionReversalAccumulator += dy;
+          if (midTransitionReversalAccumulator <= -8) {
+            reverseCurrentTransition();
+            midTransitionReversalAccumulator = 0;
+            wheelAccumulator = 0;
+          }
+        } else if (transitionMode === TRANSITION_STATE.REVERSE && dy > 0) {
+          midTransitionReversalAccumulator += dy;
+          if (midTransitionReversalAccumulator >= 8) {
+            reverseCurrentTransition();
+            midTransitionReversalAccumulator = 0;
+            wheelAccumulator = 0;
+          }
+        } else {
+          // Same direction as current transition: ignore
+          midTransitionReversalAccumulator = 0;
+        }
+        return;
+      }
+
+      // Cooldown only blocks momentum in the SAME direction as the completed transition
+      if (now < cooldownUntil || isCooldown) {
+        if ((lastCompletedDirection > 0 && dy > 0) || (lastCompletedDirection < 0 && dy < 0)) {
+          return;
+        }
+      }
+
+      // Directional separation: if new delta is in opposite direction of accumulator, reset accumulator
+      if ((wheelAccumulator > 0 && dy < 0) || (wheelAccumulator < 0 && dy > 0)) {
+        wheelAccumulator = 0;
+      }
+
+      wheelAccumulator += dy;
+      clearTimeout(wheelResetTimer);
+      wheelResetTimer = setTimeout(() => {
+        wheelAccumulator = 0;
+      }, 350);
+
+      if (wheelAccumulator >= WHEEL_TRIGGER_THRESHOLD) {
+        wheelAccumulator = 0;
+        if (currentState < 4) {
+          startTransition(currentState + 1);
+        } else if (currentState === 4) {
+          cancelScrollIndicatorTimer();
+          transitionToSectionsStage();
+        }
+      } else if (wheelAccumulator <= -WHEEL_TRIGGER_THRESHOLD) {
+        wheelAccumulator = 0;
+        if (currentState > 0) {
+          cancelScrollIndicatorTimer();
+          startTransition(currentState - 1);
+        }
+      }
+    }
+
+    window.addEventListener('wheel', handleNavigationWheel, { passive: false });
+
+    // Keyboard navigation: ArrowDown, ArrowUp, PageDown, PageUp, Space
+    window.addEventListener('keydown', (e) => {
+      if (!isLandingActive) return;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) {
+        e.preventDefault();
+        if (isTransitioning) {
+          if (transitionMode === TRANSITION_STATE.REVERSE) reverseCurrentTransition();
+        } else if (!isCooldown) {
+          if (currentState < 4) {
+            startTransition(currentState + 1);
+          } else if (currentState === 4) {
+            cancelScrollIndicatorTimer();
+            transitionToSectionsStage();
+          }
+        }
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) {
+        e.preventDefault();
+        if (isTransitioning) {
+          if (transitionMode === TRANSITION_STATE.FORWARD) reverseCurrentTransition();
+        } else if (!isCooldown) {
+          if (currentState > 0) {
+            cancelScrollIndicatorTimer();
+            startTransition(currentState - 1);
+          }
+        }
+      }
+    });
+
+    // Touch swipe navigation
+    let touchStartY = 0;
+    let touchStartX = 0;
+    window.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length === 1) {
+        touchStartY = e.touches[0].clientY;
+        touchStartX = e.touches[0].clientX;
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (isLandingActive) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    window.addEventListener('touchend', (e) => {
+      if (!isLandingActive) return;
+      if (e.changedTouches && e.changedTouches.length === 1) {
+        const deltaY = touchStartY - e.changedTouches[0].clientY;
+        const deltaX = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(deltaY) > 35 && Math.abs(deltaY) > Math.abs(deltaX)) {
+          if (deltaY > 0) { // Swipe UP -> scroll DOWN
+            if (isTransitioning) {
+              if (transitionMode === TRANSITION_STATE.REVERSE) reverseCurrentTransition();
+            } else if (!isCooldown) {
+              if (currentState < 4) {
+                startTransition(currentState + 1);
+              } else if (currentState === 4) {
+                cancelScrollIndicatorTimer();
+                transitionToSectionsStage();
+              }
+            }
+          } else { // Swipe DOWN -> scroll UP
+            if (isTransitioning) {
+              if (transitionMode === TRANSITION_STATE.FORWARD) reverseCurrentTransition();
+            } else if (!isCooldown) {
+              if (currentState > 0) {
+                cancelScrollIndicatorTimer();
+                startTransition(currentState - 1);
+              }
+            }
+          }
+        }
+      }
+    }, { passive: true });
+
+    // Scroll indicator click
+    if (scrollIndicatorEl) {
+      scrollIndicatorEl.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (currentState < 4) {
+          if (!isTransitioning && !isCooldown) startTransition(currentState + 1);
+        } else {
+          cancelScrollIndicatorTimer();
+          transitionToSectionsStage();
+        }
+      });
+    }
+
+    const connectBtn = document.querySelector('.home-connect-btn');
+    if (connectBtn) {
+      connectBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        cancelScrollIndicatorTimer();
+        transitionToSectionsStage();
+      });
+    }
+
+    // Reset when entering portfolio sections stage
+    if (typeof IntersectionObserver !== 'undefined' && sectionsEl) {
+      const sectionsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && entry.boundingClientRect.top <= 100) {
+            isTransitioningToSections = false;
+            hasReachedSections = true;
+            if (currentState !== 0 && !isTransitioning) {
+              resetHeroToInitialComposition();
+            }
+          }
         });
-        isScrollTicking = true;
+      }, { threshold: 0.1 });
+      sectionsObserver.observe(sectionsEl);
+    }
+
+    window.addEventListener('scroll', () => {
+      if (isTransitioningToSections && window.scrollY >= 50) {
+        isTransitioningToSections = false;
+        hasReachedSections = true;
+      }
+      if (!isLandingActive && !isTransitioningToSections && hasReachedSections) {
+        if (window.scrollY <= 5) {
+          hasReachedSections = false;
+          lockPageScroll();
+          if (currentState !== 0 && !isTransitioning) {
+            resetHeroToInitialComposition();
+          }
+        }
       }
     }, { passive: true });
 
     window.addEventListener('resize', () => {
-      updateHeroScrollAnimation();
+      renderZoomFrame(currentP);
     }, { passive: true });
 
-    // Initial pass on page load
-    updateHeroScrollAnimation();
+    // Initial pass on page load: check URL parameters or start at State 0
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let forcedState = null;
+    if (urlParams.has('state')) {
+      forcedState = parseFloat(urlParams.get('state'));
+    } else if (urlParams.has('p')) {
+      const pVal = parseFloat(urlParams.get('p'));
+      if (!isNaN(pVal)) {
+        forcedState = pVal > 1.0 ? pVal : pVal * 4.0;
+      }
+    }
+
+    if (forcedState !== null && !isNaN(forcedState)) {
+      unlockPageScroll();
+      currentP = Math.min(4.0, Math.max(0.0, forcedState));
+      currentState = Math.min(4, Math.max(0, Math.round(currentP)));
+      renderZoomFrame(currentP);
+      if (currentState === 4) {
+        startScrollIndicatorTimer();
+      }
+    } else {
+      lockPageScroll();
+      currentP = 0.0;
+      currentState = 0;
+      renderZoomFrame(0.0);
+    }
+
+    // Expose runtime hooks for programmatic verification & navigation
+    window.renderZoomFrame = renderZoomFrame;
+    window.goToState = goToState;
+    window.getCurrentP = () => currentP;
+    window.getCurrentState = () => currentState;
+    window.getIsTransitioning = () => isTransitioning;
+    window.getIsCooldown = () => isCooldown;
+
 
     /* =========================================================
        2. REUSABLE IMAGE INJECTION API
@@ -1663,6 +2206,7 @@
           const halfSize = (FISHEYE_CONFIG.size || 76) / 2;
           const scrollX = window.scrollX || window.pageXOffset || 0;
           const scrollY = window.scrollY || window.pageYOffset || 0;
+
           const mirrorX = (halfSize - (lensX + scrollX) * M).toFixed(2);
           const mirrorY = (halfSize - (lensY + scrollY) * M).toFixed(2);
           mirrorStage.style.transform = `translate3d(${mirrorX}px, ${mirrorY}px, 0) scale(${M})`;

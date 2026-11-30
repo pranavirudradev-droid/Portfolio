@@ -90,14 +90,20 @@ assert(about_html.include?('hit-result-card') && about_html.include?('The result
 assert(about_html.include?('.hit-result-card') && about_html.include?('#4D0E12'), 'hit-result-card styled with Sceptre Red (#4D0E12) and hand-drawn irregular edges', failures)
 assert(about_html.include?('hit-center-arrow-down'), 'Retain arrow connecting insight annotation to The result statement', failures)
 
-# 6. Section 3: MY STRENGTHS (Dual Spinning Wheels & Scroll Reveal)
-puts "\n6. Section 3: MY STRENGTHS:"
+# 6. Section 3: MY STRENGTHS (Interactive 3D Skill Card Grid & Minimal Legend)
+puts "\n6. Section 3: MY STRENGTHS (9-Card Interactive Grid):"
 assert(about_html.include?('Jack of all trades, master of none'), 'Strengths opening quote present', failures)
-assert(about_html.include?('SOFT SKILLS') && about_html.include?('Cross-functional collaboration') && about_html.include?('Pattern recognition'), 'Soft skills category and quadrant labels present', failures)
-assert(about_html.include?('HARD SKILLS') && about_html.include?('Brand Positioning and Architecture') && about_html.include?('Go-to-Market Strategy'), 'Hard skills category and wedge labels present', failures)
-assert(about_html.include?('wheel-rotor-soft') && about_html.include?('wheel-rotor-hard'), 'Dual spinning wheel rotors present', failures)
-assert(about_html.include?("you're in luck, you get all these skill-sets"), 'Result note "you\'re in luck, you get all these skill-sets" present', failures)
-assert(about_html.include?('setupStrengthsWheels'), 'Scroll-driven wheel spinning and reveal script present', failures)
+assert(!about_html.include?('strengths-wheels-container') && !about_html.include?('wheel-rotor-soft') && !about_html.include?('wheel-rotor-hard'), 'Both circular skill wheels completely removed', failures)
+assert(about_html.include?('skills-legend') && about_html.include?('Soft Skills') && about_html.include?('Hard Skills'), 'Minimal category colour legend positioned above grid', failures)
+assert(about_html.include?('#5B91C5') && about_html.include?('#901E2B'), 'Skills colors match updated tokens: Soft Skills blue (#5B91C5) and Hard Skills red (#901E2B)', failures)
+assert(about_html.include?('Competitive Analysis') && about_html.include?('Brand Positioning and Architecture') && about_html.include?('Go-to-Market Strategy') && about_html.include?('Market Research Design') && about_html.include?('Consumer Insights and Segmentation'), 'All 5 Hard Skills present with exact wording', failures)
+assert(about_html.include?('Cross-functional collaboration') && about_html.include?('Critical thinking and healthy scepticism') && about_html.include?('Conceptualisation and storytelling') && about_html.include?('Pattern recognition'), 'All 4 Soft Skills present with exact wording', failures)
+assert(about_html.scan(/class="skill-card card-hard"/).length == 5, 'Exactly 5 Hard Skills cards (.card-hard in red #901E2B) present', failures)
+assert(about_html.scan(/class="skill-card card-soft"/).length == 4, 'Exactly 4 Soft Skills cards (.card-soft in blue #5B91C5) present', failures)
+assert(about_html.scan(/class="skill-card /).length == 9, 'Exactly 9 individual skill cards present in grid', failures)
+assert(about_html.include?('repeat(20, 1fr)') && about_html.include?('nth-child(6)'), '5 cards on row 1 and 4 cards on row 2 centered via 20-col grid system', failures)
+assert(about_html.include?('rotateY(180deg)') && about_html.include?('preserve-3d'), 'Smooth 3D vertical axis (Y-axis) card flip animation implemented', failures)
+assert(about_html.include?('setupSkillCards'), 'Interactive touch, click, hover, and keyboard flip script mounted', failures)
 
 # 7. Natural Section Reflow & Clean Termination
 puts "\n7. Natural Section Reflow:"

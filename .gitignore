@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Chrome / browser profiles
+.chrome-profile/
+chrome-user-dir/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Zip archives
+*.zip
+
+# Logs
+*.log
